@@ -1,5 +1,5 @@
 import 'package:expense_tracker/app/theme/app_palette.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Primary pill button with the brand gradient (DESIGN.md "Primary Gradient
 /// Button"): 56px high, white SemiBold label.

@@ -1,6 +1,6 @@
 import 'package:expense_tracker/app/shell/app_bottom_bar.dart';
 import 'package:expense_tracker/features/settings/application/theme_mode_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/pump_app.dart';

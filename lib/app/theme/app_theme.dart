@@ -1,7 +1,7 @@
 import 'package:expense_tracker/app/theme/app_palette.dart';
 import 'package:expense_tracker/app/theme/app_tokens.dart';
 import 'package:expense_tracker/app/theme/app_typography.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Light and dark themes built from docs/design/DESIGN.md.
 abstract final class AppTheme {

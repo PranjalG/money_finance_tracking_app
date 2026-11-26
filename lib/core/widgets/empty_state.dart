@@ -1,7 +1,7 @@
 import 'package:expense_tracker/app/theme/app_palette.dart';
 import 'package:expense_tracker/app/theme/app_tokens.dart';
 import 'package:expense_tracker/core/widgets/gradient_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Empty state from DESIGN.md: glowing icon circle, title, short message and
 /// an optional primary action.

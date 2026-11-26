@@ -1,6 +1,6 @@
 import 'package:expense_tracker/core/widgets/empty_state.dart';
 import 'package:expense_tracker/features/transactions/presentation/add_transaction_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TransactionsScreen extends StatelessWidget {
   const TransactionsScreen({super.key});

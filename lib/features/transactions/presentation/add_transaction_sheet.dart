@@ -1,5 +1,5 @@
 import 'package:expense_tracker/app/theme/app_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Opens the add-transaction sheet.
 ///

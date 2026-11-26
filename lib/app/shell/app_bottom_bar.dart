@@ -1,7 +1,7 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:expense_tracker/app/shell/app_destinations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Phone navigation bar (DESIGN.md "Mobile Bottom Navigation"): four labeled
 /// tabs with a gap in the middle for the add button, translucent blurred

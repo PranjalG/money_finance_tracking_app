@@ -1,7 +1,7 @@
 import 'package:expense_tracker/app/router.dart';
 import 'package:expense_tracker/app/theme/app_theme.dart';
 import 'package:expense_tracker/features/settings/application/theme_mode_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ExpenseTrackerApp extends ConsumerWidget {

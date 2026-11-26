@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Montserrat type scale from docs/design/DESIGN.md, using the mobile sizes.
 abstract final class AppTypography {

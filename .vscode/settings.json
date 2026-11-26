@@ -1,0 +1,7 @@
+{
+  // This project uses its own Flutter SDK (3.50), separate from the global one.
+  "dart.flutterSdkPath": "D:\\new_flutter\\flutter",
+  "terminal.integrated.env.windows": {
+    "PATH": "D:\\new_flutter\\flutter\\bin;${env:PATH}"
+  }
+}

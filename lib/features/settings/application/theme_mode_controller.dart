@@ -1,5 +1,5 @@
 import 'package:expense_tracker/features/settings/data/preferences.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The user's theme choice, saved across launches.

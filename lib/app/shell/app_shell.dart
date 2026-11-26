@@ -4,7 +4,7 @@ import 'package:expense_tracker/app/shell/app_destinations.dart';
 import 'package:expense_tracker/core/layout/window_size.dart';
 import 'package:expense_tracker/core/widgets/gradient_button.dart';
 import 'package:expense_tracker/features/transactions/presentation/add_transaction_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 /// Top-level layout around the four tabs.

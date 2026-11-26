@@ -1,4 +1,4 @@
-﻿import 'package:expense_tracker/app/app.dart';
+import 'package:expense_tracker/app/app.dart';
 import 'package:expense_tracker/features/settings/data/preferences.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

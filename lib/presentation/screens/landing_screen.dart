@@ -1,7 +1,7 @@
 import 'package:expense_tracker/app/theme/app_palette.dart';
 import 'package:expense_tracker/presentation/widgets/medium_gradient_button.dart';
 import 'package:expense_tracker/presentation/widgets/spend_save_graph.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The original dashboard, shown as the Home tab until the new dashboard
 /// replaces it (roadmap step 4). Navigation and the theme toggle moved to the

@@ -1,6 +1,6 @@
 import 'package:expense_tracker/app/theme/app_palette.dart';
 import 'package:expense_tracker/app/theme/app_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Card with an icon, title and subtitle header, as used on the Settings
 /// screen design.

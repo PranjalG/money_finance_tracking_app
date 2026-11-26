@@ -1,5 +1,5 @@
 import 'package:expense_tracker/app/theme/app_palette.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Round gradient "+" button at the centre of the navigation
 /// (DESIGN.md "Floating Action Button"): 60px, brand gradient, white icon.
