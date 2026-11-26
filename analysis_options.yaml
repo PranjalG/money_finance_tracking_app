@@ -4,6 +4,7 @@ analyzer:
   exclude:
     - docs/**
     - build/**
+    - "**/*.g.dart"
     - android/**
     - ios/**
     - web/**
