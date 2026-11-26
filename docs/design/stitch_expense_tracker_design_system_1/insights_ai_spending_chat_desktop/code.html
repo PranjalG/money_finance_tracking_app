@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "background": "#faf8ff", "tertiary-fixed": "#3dfbf1", "surface-variant": "#dae2fd", "on-primary-container": "#c9ceff", "secondary-fixed": "#f0dbff", "surface-container": "#eaedff", "tertiary": "#004b48", "surface-bright": "#faf8ff", "inverse-primary": "#bcc2ff", "tertiary-container": "#006560", "on-secondary": "#ffffff", "on-tertiary-fixed": "#00201e", "on-tertiary": "#ffffff", "secondary-container": "#9e42f2", "surface-dim": "#d2d9f4", "outline": "#757689", "on-tertiary-container": "#11e9e0", "surface-container-highest": "#dae2fd", "primary": "#0021cd", "on-background": "#131b2e", "on-error-container": "#93000a", "error": "#ba1a1a", "on-secondary-container": "#fffbff", "on-surface-variant": "#444557", "on-primary": "#ffffff", "on-secondary-fixed": "#2c0050", "secondary-fixed-dim": "#ddb7ff", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "surface-tint": "#2540ff", "on-tertiary-fixed-variant": "#00504c", "primary-fixed": "#dfe0ff", "on-surface": "#131b2e", "primary-container": "#1937fe", "on-primary-fixed-variant": "#0023d9", "secondary": "#841cd8", "outline-variant": "#c5c5da", "primary-fixed-dim": "#bcc2ff", "on-primary-fixed": "#000a63", "inverse-on-surface": "#eef0ff", "surface-container-high": "#e2e7ff", "on-secondary-fixed-variant": "#6900b3", "surface-container-low": "#f2f3ff", "on-error": "#ffffff", "inverse-surface": "#283044", "tertiary-fixed-dim": "#00ddd4", "surface": "#faf8ff" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "space-2xl": "2.5rem", "gutter-desktop": "2rem", "space-md": "1rem", "margin-tablet": "2rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "gutter-tablet": "1.5rem", "space-xl": "2rem", "margin-desktop": "3rem", "margin": "1rem", "space-3xl": "3.5rem", "space-lg": "1.5rem" }, "fontFamily": { "body-md": ["Montserrat"], "body-lg": ["Montserrat"], "label-lg": ["Montserrat"], "body-sm": ["Montserrat"], "currency-display": ["Montserrat"], "label-sm": ["Montserrat"], "headline-md": ["Montserrat"], "headline-lg-mobile": ["Montserrat"], "headline-lg": ["Montserrat"], "display-lg": ["Montserrat"], "display-lg-mobile": ["Montserrat"], "headline-sm": ["Montserrat"], "label-md": ["Montserrat"], "currency-card": ["Montserrat"] }, "fontSize": { "body-md": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" }], "body-lg": ["1rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "500" }], "body-sm": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "400" }], "currency-display": ["2.5rem", { "lineHeight": "3rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.03em", "fontWeight": "500" }], "headline-md": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "600" }], "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-lg": ["3.5rem", { "lineHeight": "4.25rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "display-lg-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-sm": ["1.125rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "600" }], "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }], "currency-card": ["1.25rem", { "lineHeight": "1.5rem", "letterSpacing": "-0.01em", "fontWeight": "700" }] } } } }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[72px] lg:w-[280px] bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between transition-all duration-300"><div class="flex flex-col"><div class="h-20 flex items-center px-space-md lg:px-space-xl gap-space-sm"><div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary flex-shrink-0 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)]"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span></div><div class="hidden lg:flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">ExpenseTracker</span><span class="font-label-sm text-label-sm text-outline mt-space-xs">Wealth &amp; Flow</span></div></div><div class="px-space-sm lg:px-space-md mt-space-sm mb-space-md hidden lg:block"><button class="w-full h-14 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary flex items-center justify-center gap-space-xs shadow-[0_10px_30px_-5px_rgba(73,96,249,0.25)] hover:shadow-[0_12px_28px_-4px_rgba(25,55,254,0.35)] transition-all" type="button"><span class="material-symbols-outlined text-[20px]">add</span><span class="font-label-lg text-label-lg">Add Transaction</span></button></div><div class="flex lg:hidden justify-center my-space-sm"><button class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_8px_24px_rgba(25,55,254,0.4)]" type="button"><span class="material-symbols-outlined">add</span></button></div><nav class="flex flex-col gap-space-xs px-space-xs lg:px-space-md" data-active-classes="bg-primary-container text-on-primary font-headline-sm rounded-full shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)]"><a class="flex items-center gap-space-md px-space-md py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors justify-center lg:justify-start" data-path="home-dashboard-desktop" href="#"><span class="material-symbols-outlined text-[24px]">grid_view</span><span class="hidden lg:inline font-label-lg text-label-lg">Home</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors justify-center lg:justify-start" data-path="transactions-detail-pane-desktop" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="hidden lg:inline font-label-lg text-label-lg">Transactions</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-3 transition-colors justify-center lg:justify-start bg-primary-container text-on-primary font-headline-sm rounded-full shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)]" data-path="insights" href="#"><span class="material-symbols-outlined text-[24px]">insights</span><span class="hidden lg:inline font-label-lg text-label-lg">Insights</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors justify-center lg:justify-start" data-path="accounts" href="#"><span class="material-symbols-outlined text-[24px]">account_balance</span><span class="hidden lg:inline font-label-lg text-label-lg">Accounts</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors justify-center lg:justify-start" data-path="settings" href="#"><span class="material-symbols-outlined text-[24px]">settings</span><span class="hidden lg:inline font-label-lg text-label-lg">Settings</span></a></nav></div><div class="p-space-xs lg:p-space-md mb-space-sm"><div class="flex items-center gap-space-sm p-space-sm rounded-full lg:rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors justify-center lg:justify-between"><div class="flex items-center gap-space-sm overflow-hidden"><img alt="Profile" class="w-8 h-8 rounded-full object-cover flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP3WCPJV-uwmh23jGmQRP6UVfVKIVDQ1GFtwBEElrL7kIfxEgumrqK1laTpDL0ylCtCd31q5UEyOWDfil3D7U2Cv4ptqLMg5g7wdoicwwO6e9WRQ20KwmjDI0YUG9mRdARtVvUH92j3o04-L2yLDo_oyY6pltTzZ_kp4yRxDgQfroo8FI7ByYuarsLeJlkVNO915A9-34oF1i75SHpHqx6mNPxL5DQmF4O9Qi1WA"/><div class="hidden lg:flex flex-col truncate"><span class="font-label-md text-label-md text-on-surface truncate">Devin Vance</span><span class="font-body-sm text-body-sm text-outline truncate">devin@finflow.io</span></div></div><button class="hidden lg:flex text-on-surface-variant hover:text-on-surface" type="button"><span class="material-symbols-outlined text-[18px]">expand_more</span></button></div></div></aside><div class="pl-[72px] lg:pl-[280px] min-h-screen flex flex-col"><header class="fixed top-0 left-[72px] lg:left-[280px] right-0 h-20 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-md lg:px-space-xl"><div class="flex items-center gap-space-md flex-1 max-w-md"><div class="flex items-center w-full h-11 px-space-md rounded-full bg-surface-container-low text-on-surface-variant"><span class="material-symbols-outlined text-[20px] text-outline mr-space-sm">search</span><span class="font-body-sm text-body-sm text-outline">Search ledgers, tags, recipients...</span></div></div><div class="flex items-center gap-space-md"><button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button><button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">help_outline</span></button><div class="flex items-center gap-space-xs pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP3WCPJV-uwmh23jGmQRP6UVfVKIVDQ1GFtwBEElrL7kIfxEgumrqK1laTpDL0ylCtCd31q5UEyOWDfil3D7U2Cv4ptqLMg5g7wdoicwwO6e9WRQ20KwmjDI0YUG9mRdARtVvUH92j3o04-L2yLDo_oyY6pltTzZ_kp4yRxDgQfroo8FI7ByYuarsLeJlkVNO915A9-34oF1i75SHpHqx6mNPxL5DQmF4O9Qi1WA"/></div></div></header><main class="w-full pt-20 px-space-md lg:px-space-xl flex-1 bg-surface"><div class="flex flex-col w-full pb-space-3xl space-y-space-xl">
+<!-- PAGE HEADER & TIMEFRAME ACTION BAR -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary-fixed text-secondary text-[14px]">
+<span class="material-symbols-outlined text-[16px]">insights</span>
+</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Financial Intelligence v3.2</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Insights &amp; Spending Intelligence</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Deep dive into your cash flow trends, budget health, and financial forecasts.</p>
+</div>
+<!-- Controls Toolbar -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Timeframe Pill Dropdown -->
+<div class="relative inline-flex items-center bg-surface-container-low rounded-full px-space-md py-2 shadow-sm">
+<span class="material-symbols-outlined text-outline text-[18px] mr-2">calendar_today</span>
+<select class="bg-transparent font-label-lg text-label-lg text-on-surface focus:outline-none cursor-pointer pr-4 appearance-none" id="timeframeSelector">
+<option selected="" value="oct-24">October 2024</option>
+<option value="sep-24">September 2024</option>
+<option value="aug-24">August 2024</option>
+<option value="6-months">Past 6 Months</option>
+</select>
+<span class="material-symbols-outlined text-outline text-[18px] pointer-events-none -ml-3">expand_more</span>
+</div>
+<!-- Export Action Button -->
+<button class="inline-flex items-center gap-space-xs bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg px-space-lg py-2.5 rounded-full transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">ios_share</span>
+<span>Export Insights</span>
+</button>
+<!-- Launch Assistant Trigger Button -->
+<button class="inline-flex items-center gap-space-xs bg-gradient-to-r from-primary to-primary-container text-on-primary font-label-lg text-label-lg px-space-lg py-2.5 rounded-full shadow-[0_10px_30px_-5px_rgba(73,96,249,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all" id="openChatBtn" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>Ask FinFlow AI</span>
+</button>
+</div>
+</div>
+<!-- QUICK STATS ARCHITECTURE ROW -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1: Net Cash Flow -->
+<div class="bg-surface-container-lowest rounded-[28px] p-space-lg shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary/5 blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Net Cash Flow</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-low text-primary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> Oct 2024
+        </span>
+</div>
+<div>
+<div class="font-currency-display text-currency-display text-on-surface tracking-tight">₹ 86,300</div>
+<div class="flex items-center gap-space-md mt-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">In: ₹ 1,12,000</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Out: ₹ 25,700</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Savings Rate -->
+<div class="bg-surface-container-lowest rounded-[28px] p-space-lg shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Savings Rate</span>
+<span class="inline-flex items-center gap-0.5 font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +4.3%
+        </span>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-currency-display text-currency-display text-on-surface">77.1%</span>
+<span class="font-body-sm text-body-sm text-outline">of income</span>
+</div>
+<!-- Progress Bar Indicator -->
+<div class="w-full bg-surface-container h-2 rounded-full mt-3 overflow-hidden">
+<div class="bg-gradient-to-r from-tertiary-fixed-dim to-tertiary-container h-full rounded-full" style="width: 77.1%;"></div>
+</div>
+</div>
+</div>
+<!-- Card 3: Discretionary Spend Ratio -->
+<div class="bg-surface-container-lowest rounded-[28px] p-space-lg shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Discretionary Ratio</span>
+<span class="inline-flex items-center gap-0.5 font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">
+          Healthy Target
+        </span>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-currency-display text-currency-display text-on-surface">22.9%</span>
+<span class="font-body-sm text-body-sm text-outline">of monthly budget</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 truncate">₹ 13,625 spent on lifestyle &amp; leisure</p>
+</div>
+</div>
+<!-- Card 4: Month-over-Month Velocity -->
+<div class="bg-surface-container-lowest rounded-[28px] p-space-lg shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">MoM Burn Trend</span>
+<span class="inline-flex items-center gap-0.5 font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -12.4%
+        </span>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-currency-card text-currency-card text-on-surface font-bold">- ₹ 3,640</span>
+<span class="font-body-sm text-body-sm text-outline">vs Sep 2024</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Saved primarily on travel &amp; gadget upgrades.</p>
+</div>
+</div>
+</div>
+<!-- AI FINANCIAL INTELLIGENCE HIGHLIGHTS (ATMOSPHERIC GRADIENT CARDS) -->
+<div class="bg-gradient-to-br from-primary via-primary-container to-secondary rounded-[36px] p-space-xl text-on-primary shadow-[0_20px_40px_-10px_rgba(25,55,254,0.25)] relative overflow-hidden">
+<!-- Refraction Orbs -->
+<div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-tertiary-fixed opacity-20 blur-3xl pointer-events-none"></div>
+<div class="absolute left-1/3 -bottom-24 w-96 h-96 rounded-full bg-secondary-fixed opacity-25 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg mb-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-on-primary/15 backdrop-blur-md flex items-center justify-center text-on-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-primary">FinFlow Intelligent Signals</span>
+<span class="px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-on-primary/20 backdrop-blur-sm text-tertiary-fixed font-semibold tracking-wide">3 Actionable</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-primary-container mt-0.5">Automated algorithmic audit of your latest 142 card transactions.</p>
+</div>
+</div>
+<button class="inline-flex items-center gap-space-xs bg-surface-container-lowest text-primary font-label-lg text-label-lg px-space-lg py-3 rounded-full hover:shadow-lg transition-transform hover:scale-105 active:scale-95 flex-shrink-0" onclick="document.getElementById('aiChatDrawer').classList.remove('translate-x-full')" type="button">
+<span class="material-symbols-outlined text-[18px]">chat_spark</span>
+<span>Deep Analysis Chat</span>
+</button>
+</div>
+<!-- 3 Actionable AI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md relative z-10">
+<!-- Insight 1 -->
+<div class="bg-on-primary/10 backdrop-blur-md rounded-[24px] p-space-md flex flex-col justify-between hover:bg-on-primary/15 transition-all">
+<div>
+<div class="flex items-center gap-space-xs text-tertiary-fixed mb-2">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider">Dining Out Surge</span>
+</div>
+<p class="font-body-md text-body-md text-on-primary font-medium leading-snug">
+            Dining out is <span class="text-tertiary-fixed font-bold">32% higher</span> than your 3-month average. Reallocating ₹ 3,000 keeps festive eating on track.
+          </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-primary-container">Weekend food impact</span>
+<span class="material-symbols-outlined text-on-primary text-[18px]">arrow_forward</span>
+</div>
+</div>
+<!-- Insight 2 -->
+<div class="bg-on-primary/10 backdrop-blur-md rounded-[24px] p-space-md flex flex-col justify-between hover:bg-on-primary/15 transition-all">
+<div>
+<div class="flex items-center gap-space-xs text-secondary-fixed mb-2">
+<span class="material-symbols-outlined text-[18px]">subscriptions</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider">Subscription Creep</span>
+</div>
+<p class="font-body-md text-body-md text-on-primary font-medium leading-snug">
+            2 overlapping video &amp; music subscriptions identified. Consolidating saves up to <span class="text-secondary-fixed font-bold">₹ 699/month</span> immediately.
+          </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-primary-container">Audit recurring subs</span>
+<span class="material-symbols-outlined text-on-primary text-[18px]">arrow_forward</span>
+</div>
+</div>
+<!-- Insight 3 -->
+<div class="bg-on-primary/10 backdrop-blur-md rounded-[24px] p-space-md flex flex-col justify-between hover:bg-on-primary/15 transition-all">
+<div>
+<div class="flex items-center gap-space-xs text-tertiary-fixed-dim mb-2">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider">Velocity Spike</span>
+</div>
+<p class="font-body-md text-body-md text-on-primary font-medium leading-snug">
+            Spending velocity peaks sharply on Fridays &amp; Saturdays (<span class="font-bold text-on-primary">₹ 5.8k avg</span> vs ₹ 1.2k weekday avg).
+          </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-primary-container">Automate weekend caps</span>
+<span class="material-symbols-outlined text-on-primary text-[18px]">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- MAIN ANALYTICAL GRID (TWO-COLUMN ARCHITECTURE) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-xl">
+<!-- LEFT 7 COLUMNS: CHARTS & LEDGER PERFORMANCE -->
+<div class="xl:col-span-7 flex flex-col gap-space-xl">
+<!-- 6-MONTH SPENDING VS INCOME MULTI-LINE CHART -->
+<div class="bg-surface-container-lowest rounded-[32px] p-space-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] flex flex-col">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-lg">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">6-Month Trend: Inflow vs Outflow</h3>
+<p class="font-body-sm text-body-sm text-outline">May 2024 — October 2024 performance history</p>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Income (Avg ₹ 1.05L)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Spend (Avg ₹ 28K)</span>
+</div>
+</div>
+</div>
+<!-- Inline Responsive SVG Multi-line Chart -->
+<div class="w-full h-64 relative">
+<svg class="w-full h-full overflow-visible" fill="none" viewbox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="incomeAreaGrad" x1="0" x2="0" y1="0" y2="240">
+<stop offset="0%" stop-color="#1937fe" stop-opacity="0.18"></stop>
+<stop offset="100%" stop-color="#1937fe" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="expenseAreaGrad" x1="0" x2="0" y1="0" y2="240">
+<stop offset="0%" stop-color="#841cd8" stop-opacity="0.22"></stop>
+<stop offset="100%" stop-color="#841cd8" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Chart Horizontal Grid Lines -->
+<line stroke="#eaedff" stroke-dasharray="4 4" stroke-width="1" x1="40" x2="580" y1="30" y2="30"></line>
+<line stroke="#eaedff" stroke-dasharray="4 4" stroke-width="1" x1="40" x2="580" y1="85" y2="85"></line>
+<line stroke="#eaedff" stroke-dasharray="4 4" stroke-width="1" x1="40" x2="580" y1="140" y2="140"></line>
+<line stroke="#eaedff" stroke-width="1" x1="40" x2="580" y1="195" y2="195"></line>
+<!-- Y-Axis labels -->
+<text fill="#757689" font-family="Montserrat" font-size="10" x="5" y="34">₹ 120k</text>
+<text fill="#757689" font-family="Montserrat" font-size="10" x="5" y="89">₹ 80k</text>
+<text fill="#757689" font-family="Montserrat" font-size="10" x="5" y="144">₹ 40k</text>
+<text fill="#757689" font-family="Montserrat" font-size="10" x="5" y="199">₹ 0</text>
+<!-- Income Shaded Area & Line -->
+<!-- Coordinates: May(60, 52), Jun(160, 48), Jul(260, 50), Aug(360, 42), Sep(460, 45), Oct(560, 40) -->
+<path d="M 60 52 L 160 48 L 260 50 L 360 42 L 460 45 L 560 40 L 560 195 L 60 195 Z" fill="url(#incomeAreaGrad)"></path>
+<path d="M 60 52 C 110 50, 110 48, 160 48 C 210 48, 210 50, 260 50 C 310 50, 310 42, 360 42 C 410 42, 410 45, 460 45 C 510 45, 510 40, 560 40" stroke="#0021cd" stroke-linecap="round" stroke-width="3"></path>
+<!-- Expense Shaded Area & Line -->
+<!-- Coordinates: May(60, 155), Jun(160, 150), Jul(260, 142), Aug(360, 162), Sep(460, 148), Oct(560, 160) -->
+<path d="M 60 155 L 160 150 L 260 142 L 360 162 L 460 148 L 560 160 L 560 195 L 60 195 Z" fill="url(#expenseAreaGrad)"></path>
+<path d="M 60 155 C 110 152, 110 150, 160 150 C 210 150, 210 142, 260 142 C 310 142, 310 162, 360 162 C 410 162, 410 148, 460 148 C 510 148, 510 160, 560 160" stroke="#841cd8" stroke-linecap="round" stroke-width="3"></path>
+<!-- Chart Nodes (Points) -->
+<circle cx="60" cy="52" fill="#0021cd" r="4"></circle>
+<circle cx="160" cy="48" fill="#0021cd" r="4"></circle>
+<circle cx="260" cy="50" fill="#0021cd" r="4"></circle>
+<circle cx="360" cy="42" fill="#0021cd" r="4"></circle>
+<circle cx="460" cy="45" fill="#0021cd" r="4"></circle>
+<circle cx="560" cy="40" fill="#0021cd" r="6" stroke="#ffffff" stroke-width="2"></circle>
+<circle cx="60" cy="155" fill="#841cd8" r="4"></circle>
+<circle cx="160" cy="150" fill="#841cd8" r="4"></circle>
+<circle cx="260" cy="142" fill="#841cd8" r="4"></circle>
+<circle cx="360" cy="162" fill="#841cd8" r="4"></circle>
+<circle cx="460" cy="148" fill="#841cd8" r="4"></circle>
+<circle cx="560" cy="160" fill="#841cd8" r="6" stroke="#ffffff" stroke-width="2"></circle>
+<!-- Active Focus Callout on Oct -->
+<g transform="translate(500, 10)">
+<rect fill="#131b2e" height="24" rx="12" width="78"></rect>
+<text fill="#ffffff" font-family="Montserrat" font-size="10" font-weight="600" text-anchor="middle" x="39" y="16">₹ 25.7k Oct</text>
+</g>
+<!-- X-Axis Labels -->
+<text fill="#757689" font-family="Montserrat" font-size="11" text-anchor="middle" x="60" y="215">May</text>
+<text fill="#757689" font-family="Montserrat" font-size="11" text-anchor="middle" x="160" y="215">Jun</text>
+<text fill="#757689" font-family="Montserrat" font-size="11" text-anchor="middle" x="260" y="215">Jul</text>
+<text fill="#757689" font-family="Montserrat" font-size="11" text-anchor="middle" x="360" y="215">Aug</text>
+<text fill="#757689" font-family="Montserrat" font-size="11" text-anchor="middle" x="460" y="215">Sep</text>
+<text fill="#0021cd" font-family="Montserrat" font-size="11" font-weight="600" text-anchor="middle" x="560" y="215">Oct</text>
+</svg>
+</div>
+</div>
+<!-- COMPARATIVE M-O-M PILLARS: "OCTOBER VS SEPTEMBER" -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-lowest rounded-[28px] p-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">Total Outflow</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-semibold bg-tertiary-container/15 text-tertiary-container">-12.4%</span>
+</div>
+<div class="mt-2 font-currency-card text-currency-card text-on-surface">₹ 25,700</div>
+<span class="font-body-sm text-body-sm text-outline">vs ₹ 29,340 Sep</span>
+</div>
+<div class="bg-surface-container-lowest rounded-[28px] p-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">Food &amp; Dining</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-semibold bg-error-container text-error">+32.0%</span>
+</div>
+<div class="mt-2 font-currency-card text-currency-card text-on-surface">₹ 9,760</div>
+<span class="font-body-sm text-body-sm text-outline">vs ₹ 7,390 Sep</span>
+</div>
+<div class="bg-surface-container-lowest rounded-[28px] p-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">Total Retained</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-semibold bg-tertiary-container/15 text-tertiary-container">+18.5%</span>
+</div>
+<div class="mt-2 font-currency-card text-currency-card text-on-surface">₹ 86,300</div>
+<span class="font-body-sm text-body-sm text-outline">vs ₹ 72,800 Sep</span>
+</div>
+</div>
+<!-- DETECTED RECURRING CHARGES TABLE / CARD WIDGET -->
+<div class="bg-surface-container-lowest rounded-[32px] p-space-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)]">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">autorenew</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Detected Recurring Subscriptions</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">4 Active • ₹ 8,248 / mo equivalent</span>
+</div>
+<div class="space-y-space-xs">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-space-sm rounded-[20px] hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[0.95rem] text-on-surface">Netflix &amp; Spotify Family</span>
+<span class="font-body-sm text-body-sm text-outline">Billed Monthly • Auto-Pay Active</span>
+</div>
+</div>
+<div class="text-right">
+<div class="font-currency-card text-[1rem] text-on-surface">₹ 999 <span class="text-[0.75rem] font-normal text-outline">/ mo</span></div>
+<span class="font-label-sm text-label-sm text-tertiary-container font-medium">Next: 28 Nov</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-space-sm rounded-[20px] hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-secondary font-bold">
+<span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[0.95rem] text-on-surface">Apple One Subscription</span>
+<span class="font-body-sm text-body-sm text-outline">2TB Cloud + Music + TV+ Premier</span>
+</div>
+</div>
+<div class="text-right">
+<div class="font-currency-card text-[1rem] text-on-surface">₹ 3,500 <span class="text-[0.75rem] font-normal text-outline">/ mo</span></div>
+<span class="font-label-sm text-label-sm text-tertiary-container font-medium">Next: 12 Nov</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-space-sm rounded-[20px] hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-tertiary font-bold">
+<span class="material-symbols-outlined text-[20px]">fitness_center</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[0.95rem] text-on-surface">Cult.fit Gym &amp; Pass</span>
+<span class="font-body-sm text-body-sm text-outline">Quarterly Plan • Direct Debit</span>
+</div>
+</div>
+<div class="text-right">
+<div class="font-currency-card text-[1rem] text-on-surface">₹ 2,250 <span class="text-[0.75rem] font-normal text-outline">/ mo</span></div>
+<span class="font-label-sm text-label-sm text-tertiary-container font-medium">Next: 04 Nov</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center justify-between p-space-sm rounded-[20px] hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface font-bold">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[0.95rem] text-on-surface">Amazon Prime Annual</span>
+<span class="font-body-sm text-body-sm text-outline">Annual Tier Renewal</span>
+</div>
+</div>
+<div class="text-right">
+<div class="font-currency-card text-[1rem] text-on-surface">₹ 1,499 <span class="text-[0.75rem] font-normal text-outline">/ yr</span></div>
+<span class="font-label-sm text-label-sm text-outline font-medium">Next: 15 Jan</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT 5 COLUMNS: CATEGORY SPENDING DONUT & BREAKDOWN VELOCITY -->
+<div class="xl:col-span-5 flex flex-col gap-space-xl">
+<!-- DONUT CHART: SPENDING BY CATEGORY -->
+<div class="bg-surface-container-lowest rounded-[32px] p-space-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)]">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Oct Spending by Category</h3>
+<p class="font-body-sm text-body-sm text-outline">Breakdown of ₹ 25,700 total outflow</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">pie_chart</span>
+</span>
+</div>
+<!-- Donut Vector Ring Layout with Center Metric -->
+<div class="flex flex-col items-center justify-center my-space-md relative">
+<div class="w-56 h-56 relative flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 160 160">
+<!-- Background base ring -->
+<circle cx="80" cy="80" fill="transparent" r="62" stroke="#eaedff" stroke-width="18"></circle>
+<!-- Dining: 38% -> perimeter 2*pi*62 ~ 389.55 -> stroke-dasharray="148 241" -->
+<circle cx="80" cy="80" fill="transparent" r="62" stroke="#1937fe" stroke-dasharray="148 389.5" stroke-dashoffset="0" stroke-linecap="round" stroke-width="18"></circle>
+<!-- Shopping: 25% -> 97.4 -> offset -148 -->
+<circle cx="80" cy="80" fill="transparent" r="62" stroke="#841cd8" stroke-dasharray="97 389.5" stroke-dashoffset="-148" stroke-linecap="round" stroke-width="18"></circle>
+<!-- Groceries: 22% -> 85.7 -> offset -245 -->
+<circle cx="80" cy="80" fill="transparent" r="62" stroke="#006560" stroke-dasharray="85 389.5" stroke-dashoffset="-245" stroke-linecap="round" stroke-width="18"></circle>
+<!-- Entertainment: 15% -> 58.4 -> offset -330 -->
+<circle cx="80" cy="80" fill="transparent" r="62" stroke="#3dfbf1" stroke-dasharray="54 389.5" stroke-dashoffset="-330" stroke-linecap="round" stroke-width="18"></circle>
+</svg>
+<!-- Centered Architectural Data Point -->
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Total Spent</span>
+<span class="font-currency-card text-[1.4rem] font-bold text-on-surface leading-tight mt-0.5">₹ 25,700</span>
+<span class="font-body-sm text-[0.7rem] text-primary font-medium">Oct 2024</span>
+</div>
+</div>
+</div>
+<!-- Category Legends with Percentage Trends -->
+<div class="space-y-space-sm mt-space-md">
+<!-- Food -->
+<div class="flex items-center justify-between p-2 rounded-2xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-3.5 h-3.5 rounded-full bg-primary-container"></div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-medium block leading-none">Dining &amp; Food</span>
+<span class="font-body-sm text-body-sm text-outline">38% • ₹ 9,760</span>
+</div>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-error font-semibold">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +32%
+            </div>
+</div>
+<!-- Shopping -->
+<div class="flex items-center justify-between p-2 rounded-2xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-3.5 h-3.5 rounded-full bg-secondary"></div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-medium block leading-none">Shopping &amp; Tech</span>
+<span class="font-body-sm text-body-sm text-outline">25% • ₹ 6,425</span>
+</div>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-error font-semibold">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +14%
+            </div>
+</div>
+<!-- Groceries -->
+<div class="flex items-center justify-between p-2 rounded-2xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-3.5 h-3.5 rounded-full bg-tertiary-container"></div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-medium block leading-none">Groceries &amp; Pantry</span>
+<span class="font-body-sm text-body-sm text-outline">22% • ₹ 5,650</span>
+</div>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -8%
+            </div>
+</div>
+<!-- Entertainment -->
+<div class="flex items-center justify-between p-2 rounded-2xl hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-3.5 h-3.5 rounded-full bg-tertiary-fixed border border-outline-variant"></div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface font-medium block leading-none">Entertainment &amp; Travel</span>
+<span class="font-body-sm text-body-sm text-outline">15% • ₹ 3,865</span>
+</div>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -19%
+            </div>
+</div>
+</div>
+</div>
+<!-- BUDGET CEILING FORECAST WIDGET -->
+<div class="bg-surface-container-lowest rounded-[32px] p-space-xl shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)]">
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Discretionary Spending Cap</h3>
+<span class="font-label-sm text-label-sm text-outline">3 Days Left in Month</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Based on current daily velocity of ₹ 829/day, you will finish Oct 2024 comfortably under limit.</p>
+<!-- Dual Tier Visual Gauge -->
+<div class="space-y-space-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">₹ 25,700 utilized</span>
+<span class="text-outline">Max: ₹ 35,000</span>
+</div>
+<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-secondary-container h-full rounded-full" style="width: 73.4%;"></div>
+</div>
+</div>
+<div class="mt-space-md p-space-sm rounded-2xl bg-surface-container-low flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Safe surplus margin: <span class="text-primary font-bold">₹ 9,300</span> remaining</span>
+</div>
+</div>
+</div>
+</div>
+<!-- INTERACTIVE AI SPENDING ASSISTANT SLIDE-OVER DRAWER -->
+<div class="fixed inset-y-0 right-0 w-full sm:w-[460px] bg-surface-container-lowest shadow-[0_20px_50px_rgba(0,0,0,0.18)] z-50 transform transition-transform duration-300 ease-in-out translate-x-0 flex flex-col" id="aiChatDrawer">
+<!-- Drawer Header -->
+<div class="h-20 px-space-lg border-b border-surface-container flex items-center justify-between flex-shrink-0 bg-surface-container-low/50 backdrop-blur-md">
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-tertiary-fixed border-2 border-surface-container-lowest"></span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-[1rem] text-on-surface leading-none font-bold">FinFlow AI Advisor</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Real-time spending analysis</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded-full flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container transition-colors" id="clearChatBtn" title="Reset Conversation" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+</button>
+<button class="w-9 h-9 rounded-full flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container transition-colors" id="closeChatBtn" title="Close Panel" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Confidential Privacy Notice Strip -->
+<div class="px-space-md py-2 bg-surface-container text-on-surface-variant flex items-center gap-space-xs flex-shrink-0">
+<span class="material-symbols-outlined text-[16px] text-primary">lock</span>
+<span class="font-body-sm text-[0.72rem] text-outline">Only aggregates &amp; category trends are analyzed. Personal notes stay on-device.</span>
+</div>
+<!-- Conversation Message Stream -->
+<div class="flex-1 overflow-y-auto p-space-md space-y-space-md" id="chatStream">
+<!-- AI Introduction Bubble -->
+<div class="flex items-start gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-on-primary text-[12px] flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+</div>
+<div class="bg-surface-container-low rounded-t-[20px] rounded-br-[20px] rounded-bl-[4px] p-space-md max-w-[85%] text-on-surface">
+<p class="font-body-md text-body-md leading-relaxed">
+            Hello Emma! I've analyzed your October spending of <span class="font-semibold text-primary">₹ 25,700</span>. You're currently saving <span class="font-semibold text-tertiary-container">77.1%</span> of your active inflow!
+          </p>
+<p class="font-body-md text-body-md mt-2 text-on-surface-variant">
+            What aspects of your trends would you like to explore today?
+          </p>
+</div>
+</div>
+<!-- User Question Bubble -->
+<div class="flex items-start justify-end gap-space-xs">
+<div class="bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-t-[20px] rounded-bl-[20px] rounded-br-[4px] p-space-md max-w-[85%] shadow-sm">
+<p class="font-body-md text-body-md">Why is my dining out 32% higher this month?</p>
+</div>
+</div>
+<!-- AI Data-Rich Response Bubble -->
+<div class="flex items-start gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-on-primary text-[12px] flex-shrink-0 mt-1">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+</div>
+<div class="bg-surface-container-low rounded-t-[20px] rounded-br-[20px] rounded-bl-[4px] p-space-md max-w-[85%] text-on-surface space-y-2">
+<p class="font-body-md text-body-md leading-relaxed">
+            You had <span class="font-semibold text-on-surface">4 weekend restaurant visits</span> totaling <span class="font-semibold text-primary">₹ 6,400</span> (including Blue Tokai and Indigo Delicatessen), which represents 65% of your total food budget.
+          </p>
+<!-- Structured Pill Highlight inside AI response -->
+<div class="bg-surface-container-lowest p-2.5 rounded-xl border border-surface-container-high space-y-1">
+<div class="flex justify-between text-[0.75rem] font-medium">
+<span class="text-outline">Weekday Home Prep:</span>
+<span class="text-tertiary-container font-semibold">- ₹ 1,800 vs Sep</span>
+</div>
+<div class="flex justify-between text-[0.75rem] font-medium">
+<span class="text-outline">Weekend Eating Out:</span>
+<span class="text-error font-semibold">+ ₹ 4,170 vs Sep</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            💡 Pro-tip: Setting a ₹ 1,500 Friday night budget cap would save you ~₹ 4,000 in November without sacrificing social plans.
+          </p>
+</div>
+</div>
+</div>
+<!-- Suggested Question Prompts (Horizontal Scrollable Chips) -->
+<div class="px-space-md py-space-xs flex items-center gap-space-xs overflow-x-auto no-scrollbar flex-shrink-0">
+<button class="prompt-chip whitespace-nowrap bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm px-3 py-1.5 rounded-full transition-all flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px] text-secondary">savings</span> How can I save ₹ 5,000 next month?
+      </button>
+<button class="prompt-chip whitespace-nowrap bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm px-3 py-1.5 rounded-full transition-all flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px] text-primary">repeat</span> Audit top 3 recurring subs
+      </button>
+<button class="prompt-chip whitespace-nowrap bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm px-3 py-1.5 rounded-full transition-all flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px] text-tertiary">shopping_basket</span> Compare grocery bill
+      </button>
+</div>
+<!-- Chat Prompt Input Area -->
+<div class="p-space-md border-t border-surface-container bg-surface-container-lowest flex-shrink-0">
+<form class="flex items-center gap-space-xs bg-surface-container-low rounded-full px-space-md py-1.5" id="chatForm">
+<button class="text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<input class="flex-1 bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none px-2 py-1.5" id="chatInput" placeholder="Ask anything about your spending..." type="text"/>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-sm flex-shrink-0" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</form>
+<div class="flex items-center justify-between mt-2 px-2">
+<span class="font-label-sm text-[0.68rem] text-outline">Press Enter to dispatch query</span>
+<span class="font-label-sm text-[0.68rem] text-primary font-medium">FinFlow Engine 4.1</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initInsightsAI() {
+    const chatDrawer = document.getElementById('aiChatDrawer');
+    const openChatBtn = document.getElementById('openChatBtn');
+    const closeChatBtn = document.getElementById('closeChatBtn');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatStream = document.getElementById('chatStream');
+    const promptChips = document.querySelectorAll('.prompt-chip');
+    const clearChatBtn = document.getElementById('clearChatBtn');
+
+    // Open/Close toggle
+    if (openChatBtn && chatDrawer) {
+      openChatBtn.addEventListener('click', () => {
+        chatDrawer.classList.remove('translate-x-full');
+      });
+    }
+
+    if (closeChatBtn && chatDrawer) {
+      closeChatBtn.addEventListener('click', () => {
+        chatDrawer.classList.add('translate-x-full');
+      });
+    }
+
+    // Reset Chat action
+    if (clearChatBtn && chatStream) {
+      clearChatBtn.addEventListener('click', () => {
+        chatStream.innerHTML = `
+          <div class="flex items-start gap-space-xs">
+            <div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-on-primary text-[12px] flex-shrink-0 mt-1">
+              <span class="material-symbols-outlined text-[14px]">smart_toy</span>
+            </div>
+            <div class="bg-surface-container-low rounded-t-[20px] rounded-br-[20px] rounded-bl-[4px] p-space-md max-w-[85%] text-on-surface">
+              <p class="font-body-md text-body-md leading-relaxed">
+                Conversation reset. Ready for any new questions regarding your October spending trends of ₹ 25,700!
+              </p>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Submit handler
+    function handleUserQuery(query) {
+      if (!query || !query.trim()) return;
+
+      // Append user bubble
+      const userBubble = document.createElement('div');
+      userBubble.className = 'flex items-start justify-end gap-space-xs';
+      userBubble.innerHTML = `
+        <div class="bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-t-[20px] rounded-bl-[20px] rounded-br-[4px] p-space-md max-w-[85%] shadow-sm">
+          <p class="font-body-md text-body-md">${query}</p>
+        </div>
+      `;
+      chatStream.appendChild(userBubble);
+      chatStream.scrollTop = chatStream.scrollHeight;
+
+      // Simulate tailored responses based on keywords
+      setTimeout(() => {
+        let replyText = "I've synthesized your transaction logs. Your savings rate of 77% places you in the top 5% of disciplined savers in your income tier.";
+        if (query.toLowerCase().includes('save') || query.toLowerCase().includes('5,000')) {
+          replyText = "To unlock ₹ 5,000 next month: 1) Trim weekend dining by ₹ 2,500 by limiting to 2 outings. 2) Pause 1 unused media bundle (₹ 699). 3) Consolidate quick e-commerce micro-deliveries (saving ~₹ 1,800).";
+        } else if (query.toLowerCase().includes('subscription') || query.toLowerCase().includes('recurring')) {
+          replyText = "Your 4 subscriptions amount to ₹ 8,248/mo normalized. You have both Apple One and an overlapping Spotify individual slot; terminating the standalone music slot will instantly preserve ₹ 119/mo.";
+        } else if (query.toLowerCase().includes('grocery')) {
+          replyText = "Your grocery spend in October was ₹ 5,650, which is down 8% compared to September (₹ 6,140). BigBasket deliveries accounted for ₹ 3,400 across 3 bulk purchases.";
+        }
+
+        const aiBubble = document.createElement('div');
+        aiBubble.className = 'flex items-start gap-space-xs';
+        aiBubble.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-on-primary text-[12px] flex-shrink-0 mt-1">
+            <span class="material-symbols-outlined text-[14px]">smart_toy</span>
+          </div>
+          <div class="bg-surface-container-low rounded-t-[20px] rounded-br-[20px] rounded-bl-[4px] p-space-md max-w-[85%] text-on-surface">
+            <p class="font-body-md text-body-md leading-relaxed">${replyText}</p>
+          </div>
+        `;
+        chatStream.appendChild(aiBubble);
+        chatStream.scrollTop = chatStream.scrollHeight;
+      }, 600);
+    }
+
+    if (chatForm && chatInput) {
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = chatInput.value;
+        chatInput.value = '';
+        handleUserQuery(value);
+      });
+    }
+
+    // Chip click binds
+    promptChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const text = chip.innerText.trim();
+        handleUserQuery(text);
+      });
+    });
+  })();
+</script></main></div></body></html>

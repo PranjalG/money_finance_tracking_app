@@ -1,24 +1,20 @@
+﻿import 'package:expense_tracker/app/app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:expense_tracker/main.dart';
+import 'helpers/pump_app.dart';
 
 void main() {
-  testWidgets('Expense Tracker home screen loads correctly', (WidgetTester tester) async {
-    // Build our app and trigger a frame
-    await tester.pumpWidget(const ExpenseTrackerApp());
+  testWidgets('splash screen navigates to the Home tab', (tester) async {
+    await pumpApp(tester, skipSplash: false);
 
-    // Verify that the app title or homepage text appears
-    expect(find.text('Expense Tracker'), findsOneWidget);
+    expect(find.byType(ExpenseTrackerApp), findsOneWidget);
+    expect(find.byType(Image), findsOneWidget);
 
-    // Verify that no expenses are listed initially
-    expect(find.text('No expenses yet!'), findsOneWidget);
+    // The splash timer is 4 seconds.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
 
-    // Find and tap the add button (FloatingActionButton or IconButton)
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // After tapping add, check that a dialog/screen for adding an expense appears
-    expect(find.text('Add Expense'), findsOneWidget);
+    expect(find.text('Your total balance'), findsOneWidget);
   });
 }

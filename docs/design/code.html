@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker - Material Design 3 System Specification</title>
+  <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            montserrat: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              start: '#4960F9',
+              end: '#1937FE',
+              purpleStart: '#4A00E0',
+              purpleEnd: '#8E2DE2',
+              cyan: '#3AF9EF',
+              violet: '#C72FF8',
+              balance: '#2D99FF',
+              incomeLight: '#059669',
+              incomeDark: '#34D399',
+              expenseLight: '#DC2626',
+              expenseDark: '#F87171',
+            },
+            surface: {
+              light: '#F8FAFC',
+              lightCard: '#FFFFFF',
+              dark: '#0B0F19',
+              darkCard: '#151D30',
+              darkCardElevated: '#1E2942',
+            }
+          },
+          borderRadius: {
+            'card-sm': '24px',
+            'card': '32px',
+            'card-lg': '40px',
+            'pill': '9999px',
+          },
+          boxShadow: {
+            'subtle-light': '0 10px 30px -5px rgba(73, 96, 249, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.04)',
+            'elevated-light': '0 20px 40px -10px rgba(25, 55, 254, 0.16)',
+            'brand-glow': '0 12px 28px -6px rgba(25, 55, 254, 0.38)',
+            'purple-glow': '0 12px 28px -6px rgba(142, 45, 226, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #F4F6FB;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .gradient-primary {
+      background: linear-gradient(135deg, #4960F9 0%, #1937FE 100%);
+    }
+    .gradient-purple {
+      background: linear-gradient(135deg, #4A00E0 0%, #8E2DE2 100%);
+    }
+    .gradient-header {
+      background: linear-gradient(135deg, #4960F9 0%, #1937FE 100%);
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .orb-cyan {
+      background: #3AF9EF;
+      filter: blur(34px);
+    }
+    .orb-violet {
+      background: #C72FF8;
+      filter: blur(40px);
+    }
+  </style>
+</head>
+<body class="bg-[#F4F6FB] min-h-screen text-slate-800 pb-20">
+
+  <!-- TOP HEADER / HERO BAR -->
+  <header class="gradient-header relative overflow-hidden text-white pt-8 pb-12 px-6 sm:px-10 shadow-brand-glow">
+    <!-- Translucent circles/orbs -->
+    <div class="absolute -top-12 -left-12 w-48 h-48 orb-cyan opacity-40 rounded-full pointer-events-none"></div>
+    <div class="absolute -bottom-16 right-4 w-56 h-56 orb-violet opacity-35 rounded-full pointer-events-none"></div>
+    <div class="absolute top-1/2 left-2/3 w-32 h-32 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 glass-pill px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-cyan-200 mb-3">
+          <i data-lucide="layers" class="w-4 h-4 text-[#3AF9EF]"></i>
+          Material Design 3 System Specification
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Expense Tracker</h1>
+        <p class="text-blue-100 text-sm sm:text-base mt-1 max-w-xl font-normal">
+          Complete design system reference: responsive layouts (Mobile 390px, Tablet 820px, Desktop 1440px), color scales for Light &amp; Dark themes, typography scale, tokens, and core interactive components.
+        </p>
+      </div>
+
+      <!-- Quick Metrics / Spec Pills -->
+      <div class="flex flex-wrap gap-3 items-center">
+        <div class="glass-pill px-4 py-3 rounded-2xl flex items-center gap-3">
+          <div class="w-3 h-3 rounded-full bg-[#3AF9EF] animate-pulse"></div>
+          <div>
+            <div class="text-[10px] text-blue-200 uppercase font-medium">Typography</div>
+            <div class="text-xs font-bold">Montserrat Only</div>
+          </div>
+        </div>
+        <div class="glass-pill px-4 py-3 rounded-2xl flex items-center gap-3">
+          <div class="w-3 h-3 rounded-full bg-[#C72FF8]"></div>
+          <div>
+            <div class="text-[10px] text-blue-200 uppercase font-medium">Radii Geometry</div>
+            <div class="text-xs font-bold">28px – 40px Curvature</div>
+          </div>
+        </div>
+        <div class="glass-pill px-4 py-3 rounded-2xl flex items-center gap-3">
+          <span class="text-base font-bold text-[#3AF9EF]">₹</span>
+          <div>
+            <div class="text-[10px] text-blue-200 uppercase font-medium">Currency</div>
+            <div class="text-xs font-bold">INR (₹ 86,300)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-8 mt-10 space-y-12">
+
+    <!-- 1. COLOR TOKENS & PALETTE SECTION -->
+    <section class="bg-white rounded-[32px] p-6 sm:p-8 shadow-subtle-light border border-slate-100">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-100 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#1937FE] bg-blue-50 px-3 py-1 rounded-full">01. Foundations</span>
+          <h2 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900">Color Palette &amp; Theming System</h2>
+          <p class="text-xs sm:text-sm text-slate-500 font-normal">Dual-theme accessibility spec meeting WCAG AA contrast standards.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 text-slate-600">Light Mode Baseline</span>
+          <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-900 text-slate-200">Dark Mode Tonal</span>
+        </div>
+      </div>
+
+      <!-- Color Swatches Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Primary Brand Gradient -->
+        <div class="p-4 rounded-card-sm border border-slate-100 bg-slate-50/50 flex flex-col justify-between">
+          <div>
+            <div class="h-24 rounded-2xl gradient-primary relative overflow-hidden flex items-end p-3 text-white shadow-brand-glow">
+              <div class="absolute -right-4 -bottom-4 w-16 h-16 rounded-full orb-cyan opacity-50"></div>
+              <div class="relative z-10 font-bold text-xs">Primary Brand Gradient</div>
+            </div>
+            <div class="mt-3 space-y-1 text-xs">
+              <div class="flex justify-between text-slate-600"><span>Start:</span> <code class="font-bold text-slate-900">#4960F9</code></div>
+              <div class="flex justify-between text-slate-600"><span>End:</span> <code class="font-bold text-slate-900">#1937FE</code></div>
+              <p class="text-[11px] text-slate-400 pt-1">Used for main headers, prominent CTA actions, primary balance cards.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Purple Gradient -->
+        <div class="p-4 rounded-card-sm border border-slate-100 bg-slate-50/50 flex flex-col justify-between">
+          <div>
+            <div class="h-24 rounded-2xl gradient-purple relative overflow-hidden flex items-end p-3 text-white shadow-purple-glow">
+              <div class="absolute -right-4 -bottom-4 w-16 h-16 rounded-full orb-violet opacity-50"></div>
+              <div class="relative z-10 font-bold text-xs">Secondary Accent Gradient</div>
+            </div>
+            <div class="mt-3 space-y-1 text-xs">
+              <div class="flex justify-between text-slate-600"><span>Start:</span> <code class="font-bold text-slate-900">#4A00E0</code></div>
+              <div class="flex justify-between text-slate-600"><span>End:</span> <code class="font-bold text-slate-900">#8E2DE2</code></div>
+              <p class="text-[11px] text-slate-400 pt-1">Used sparingly for premium highlights, category badges, savings targets.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Balance & Decorative Accents -->
+        <div class="p-4 rounded-card-sm border border-slate-100 bg-slate-50/50 flex flex-col justify-between">
+          <div>
+            <div class="h-24 rounded-2xl bg-slate-900 p-3 flex flex-col justify-between text-white relative overflow-hidden">
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-[#3AF9EF]"></span>
+                <span class="text-[11px] font-medium text-slate-300">Cyan: #3AF9EF</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-[#C72FF8]"></span>
+                <span class="text-[11px] font-medium text-slate-300">Violet: #C72FF8</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-[#2D99FF]"></span>
+                <span class="text-[11px] font-bold text-[#2D99FF]">Key: #2D99FF</span>
+              </div>
+            </div>
+            <div class="mt-3 space-y-1 text-xs">
+              <div class="flex justify-between text-slate-600"><span>Balance Color:</span> <code class="font-bold text-slate-900">#2D99FF</code></div>
+              <div class="flex justify-between text-slate-600"><span>Orbs / Glow:</span> <span class="font-medium text-slate-700">Soft Cyan &amp; Violet</span></div>
+              <p class="text-[11px] text-slate-400 pt-1">Translucent decorative blurs inside gradient surfaces.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semantic Income & Expense -->
+        <div class="p-4 rounded-card-sm border border-slate-100 bg-slate-50/50 flex flex-col justify-between">
+          <div>
+            <div class="h-24 rounded-2xl grid grid-cols-2 gap-2">
+              <div class="bg-emerald-50 rounded-xl p-2.5 flex flex-col justify-between border border-emerald-200">
+                <div class="flex items-center gap-1 text-emerald-700 text-xs font-bold">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Income
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold text-emerald-600">#059669</div>
+                  <div class="text-[10px] text-emerald-800">Light: +₹ 45,200</div>
+                </div>
+              </div>
+              <div class="bg-red-50 rounded-xl p-2.5 flex flex-col justify-between border border-red-200">
+                <div class="flex items-center gap-1 text-red-700 text-xs font-bold">
+                  <i data-lucide="trending-down" class="w-3.5 h-3.5"></i> Expense
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold text-red-600">#DC2626</div>
+                  <div class="text-[10px] text-red-800">Light: -₹ 18,450</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 space-y-1 text-xs">
+              <div class="flex justify-between text-slate-600"><span>Dark Income:</span> <code class="font-bold text-emerald-600">#34D399</code></div>
+              <div class="flex justify-between text-slate-600"><span>Dark Expense:</span> <code class="font-bold text-red-500">#F87171</code></div>
+              <p class="text-[11px] text-slate-400 pt-1">High-contrast variants ensure 4.5:1+ contrast on dark &amp; light surfaces.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Theme Comparison Demo Bar -->
+      <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Light Theme Demo Card -->
+        <div class="bg-white p-5 rounded-card border border-slate-200/80 shadow-subtle-light">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="sun" class="w-4 h-4 text-amber-500"></i> Light Mode Elevation
+            </span>
+            <span class="text-xs font-medium text-slate-500">Background #F8FAFC</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F8FAFC] border border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full gradient-primary flex items-center justify-center text-white">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-slate-900">Grocery &amp; Supermarket</div>
+                <div class="text-[11px] text-slate-500">14 Oct, 2:30 PM • HDFC Card</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-bold text-red-600">-₹ 3,420</div>
+              <div class="text-[10px] text-slate-400">Expense</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark Theme Demo Card (Tonal Elevation) -->
+        <div class="bg-[#0F172A] p-5 rounded-card border border-slate-800 text-white shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="moon" class="w-4 h-4 text-blue-400"></i> Dark Mode (Tonal Elevation)
+            </span>
+            <span class="text-xs font-medium text-slate-400">Surface #1E293B</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-[#1E293B] border border-slate-700/60">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full gradient-purple flex items-center justify-center text-white shadow-purple-glow">
+                <i data-lucide="arrow-down-left" class="w-5 h-5 text-emerald-300"></i>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-slate-100">Freelance UX Design Client</div>
+                <div class="text-[11px] text-slate-400">12 Oct, 10:15 AM • Bank Transfer</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-bold text-[#34D399]">+₹ 65,000</div>
+              <div class="text-[10px] text-slate-400">Income</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TYPOGRAPHY SCALE SECTION -->
+    <section class="bg-white rounded-[32px] p-6 sm:p-8 shadow-subtle-light border border-slate-100">
+      <div class="pb-6 mb-6 border-b border-slate-100">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1937FE] bg-blue-50 px-3 py-1 rounded-full">02. Typography</span>
+        <h2 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900">Montserrat Typography Scale</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-normal">Strict hierarchical rules: Regular 400 (Body), Medium 500 (Labels), SemiBold 600 (Titles), Bold 700 (Amounts &amp; Key Metrics).</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex flex-col md:flex-row md:items-baseline justify-between py-3 border-b border-slate-100 gap-2">
+          <div class="w-48 text-xs font-semibold text-slate-400">Display / Hero Amount (Bold 700)</div>
+          <div class="flex-1 text-3xl sm:text-4xl font-bold text-slate-900">₹ 86,300.50</div>
+          <div class="text-xs font-mono text-slate-400">36px / 44px • Bold 700 • Track -0.02em</div>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-baseline justify-between py-3 border-b border-slate-100 gap-2">
+          <div class="w-48 text-xs font-semibold text-slate-400">Headline Medium (SemiBold 600)</div>
+          <div class="flex-1 text-2xl font-semibold text-slate-900">Monthly Spending Overview</div>
+          <div class="text-xs font-mono text-slate-400">24px / 32px • SemiBold 600</div>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-baseline justify-between py-3 border-b border-slate-100 gap-2">
+          <div class="w-48 text-xs font-semibold text-slate-400">Title Large (SemiBold 600)</div>
+          <div class="flex-1 text-lg font-semibold text-slate-800">Recent Transactions &amp; Activity</div>
+          <div class="text-xs font-mono text-slate-400">18px / 26px • SemiBold 600</div>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-baseline justify-between py-3 border-b border-slate-100 gap-2">
+          <div class="w-48 text-xs font-semibold text-slate-400">Label Medium (Medium 500)</div>
+          <div class="flex-1 text-sm font-medium text-slate-700 tracking-wide">AVAILABLE BALANCE • CASH IN HAND</div>
+          <div class="text-xs font-mono text-slate-400">13px / 18px • Medium 500 • Track +0.03em</div>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-baseline justify-between py-3 border-b border-slate-100 gap-2">
+          <div class="w-48 text-xs font-semibold text-slate-400">Body Regular (Regular 400)</div>
+          <div class="flex-1 text-sm font-normal text-slate-600">You have spent 64% of your total budget for October. Consider lowering leisure expenses.</div>
+          <div class="text-xs font-mono text-slate-400">14px / 22px • Regular 400</div>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-baseline justify-between py-3 gap-2">
+          <div class="w-48 text-xs font-semibold text-slate-400">Amount Metric (Bold 700)</div>
+          <div class="flex-1 text-base font-bold text-[#2D99FF]">₹ 1,24,500.00 <span class="text-xs font-medium text-emerald-600">(+12.4%)</span></div>
+          <div class="text-xs font-mono text-slate-400">16px • Bold 700 • Key Figure Color #2D99FF</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE COMPONENTS & SHAPES -->
+    <section class="bg-white rounded-[32px] p-6 sm:p-8 shadow-subtle-light border border-slate-100">
+      <div class="pb-6 mb-6 border-b border-slate-100">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1937FE] bg-blue-50 px-3 py-1 rounded-full">03. Component Primitives</span>
+        <h2 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900">Buttons, Chips, Inputs &amp; Controls</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-normal">All components conform to 28px–40px radii (rounded-3xl / pill shapes) with subtle shadows or tonal elevation.</p>
+      </div>
+
+      <!-- Buttons Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Primary Gradient Button -->
+        <div class="p-5 rounded-card-sm bg-slate-50 border border-slate-100 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="text-xs font-semibold text-slate-500">Primary Action (Gradient)</span>
+            <p class="text-[11px] text-slate-400 mt-0.5">Radius 32px / 40px with brand glow shadow</p>
+          </div>
+          <div class="space-y-3">
+            <button class="w-full gradient-primary text-white font-semibold py-3.5 px-6 rounded-card text-sm shadow-brand-glow hover:opacity-95 transition flex items-center justify-center gap-2">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Transaction
+            </button>
+            <button class="w-full gradient-purple text-white font-semibold py-3.5 px-6 rounded-card text-sm shadow-purple-glow hover:opacity-95 transition flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> AI Smart Categorize
+            </button>
+          </div>
+        </div>
+
+        <!-- Secondary Tonal Button -->
+        <div class="p-5 rounded-card-sm bg-slate-50 border border-slate-100 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="text-xs font-semibold text-slate-500">Secondary Tonal &amp; Outlined</span>
+            <p class="text-[11px] text-slate-400 mt-0.5">High contrast, subtle background, 32px radius</p>
+          </div>
+          <div class="space-y-3">
+            <button class="w-full bg-blue-50 text-[#1937FE] font-semibold py-3.5 px-6 rounded-card text-sm hover:bg-blue-100 transition flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i> Download Statement
+            </button>
+            <button class="w-full border-2 border-slate-200 text-slate-700 font-semibold py-3 px-6 rounded-card text-sm hover:bg-slate-100 transition flex items-center justify-center gap-2">
+              <i data-lucide="filter" class="w-4 h-4"></i> Filter Records
+            </button>
+          </div>
+        </div>
+
+        <!-- Text & Icon Buttons -->
+        <div class="p-5 rounded-card-sm bg-slate-50 border border-slate-100 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="text-xs font-semibold text-slate-500">Floating &amp; Icon Actions</span>
+            <p class="text-[11px] text-slate-400 mt-0.5">FAB button for mobile center nav &amp; quick chips</p>
+          </div>
+          <div class="flex items-center justify-around">
+            <!-- Center Floating Add Button for Mobile -->
+            <div class="flex flex-col items-center gap-1">
+              <button class="w-14 h-14 rounded-full gradient-primary text-white shadow-brand-glow flex items-center justify-center hover:scale-105 transition transform active:scale-95">
+                <i data-lucide="plus" class="w-6 h-6 stroke-[2.5]"></i>
+              </button>
+              <span class="text-[10px] font-bold text-slate-500">Mobile FAB</span>
+            </div>
+            <!-- Purple Secondary FAB -->
+            <div class="flex flex-col items-center gap-1">
+              <button class="w-12 h-12 rounded-full gradient-purple text-white shadow-purple-glow flex items-center justify-center hover:scale-105 transition">
+                <i data-lucide="pie-chart" class="w-5 h-5"></i>
+              </button>
+              <span class="text-[10px] font-bold text-slate-500">Analytics FAB</span>
+            </div>
+            <!-- Secondary Icon Button -->
+            <div class="flex flex-col items-center gap-1">
+              <button class="w-12 h-12 rounded-full bg-slate-200/80 text-slate-700 flex items-center justify-center hover:bg-slate-300 transition">
+                <i data-lucide="bell" class="w-5 h-5"></i>
+              </button>
+              <span class="text-[10px] font-bold text-slate-500">Notify</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Fields & Filter Chips -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+        <!-- Text Inputs -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Form Inputs &amp; Fields</h4>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1.5">Amount (INR)</label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">₹</span>
+                <input type="text" value="86,300" class="w-full pl-9 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-card text-slate-900 font-bold text-base focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1937FE] transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1.5">Category or Note</label>
+              <div class="relative">
+                <i data-lucide="tag" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" placeholder="e.g. Home Rent, Groceries" class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-card text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1937FE] transition" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Chips & Segmented Controls -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Filter Chips &amp; Segmented Controls</h4>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-2">Timeframe Filter</label>
+            <div class="flex flex-wrap gap-2">
+              <span class="gradient-primary text-white text-xs font-semibold px-4 py-2 rounded-full shadow-sm cursor-pointer">This Month</span>
+              <span class="bg-slate-100 text-slate-700 text-xs font-medium px-4 py-2 rounded-full hover:bg-slate-200 cursor-pointer transition">Last 30 Days</span>
+              <span class="bg-slate-100 text-slate-700 text-xs font-medium px-4 py-2 rounded-full hover:bg-slate-200 cursor-pointer transition">Custom Range</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-2">Transaction Type Chips</label>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 border border-emerald-200">
+                <i data-lucide="arrow-down-left" class="w-3.5 h-3.5"></i> Income
+              </span>
+              <span class="bg-red-100 text-red-800 text-xs font-semibold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 border border-red-200">
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i> Expense
+              </span>
+              <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 border border-purple-200">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Transfer
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CARDS, LIST ITEMS, PROGRESS & CHARTS -->
+    <section class="bg-white rounded-[32px] p-6 sm:p-8 shadow-subtle-light border border-slate-100">
+      <div class="pb-6 mb-6 border-b border-slate-100">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1937FE] bg-blue-50 px-3 py-1 rounded-full">04. Compound Patterns</span>
+        <h2 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900">Cards, List Items, Progress &amp; Charts</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-normal">Complex financial surfaces featuring gradient backgrounds, translucent orbs, and data visualizations.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Balance Hero Card (The Core App Signature Component) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Main Total Balance Card</span>
+            <span class="text-[11px] bg-blue-50 text-[#1937FE] font-bold px-2.5 py-1 rounded-full">Radius 36px</span>
+          </div>
+
+          <!-- The Vivid Gradient Card -->
+          <div class="gradient-primary text-white p-7 rounded-[36px] relative overflow-hidden shadow-brand-glow">
+            <!-- Decorative translucent circles -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 orb-cyan opacity-40 rounded-full pointer-events-none"></div>
+            <div class="absolute -bottom-10 left-1/3 w-36 h-36 orb-violet opacity-35 rounded-full pointer-events-none"></div>
+            
+            <div class="relative z-10">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#3AF9EF]"></span>
+                  <span class="text-xs font-medium text-blue-100 tracking-wider uppercase">Total Net Balance</span>
+                </div>
+                <span class="text-xs glass-pill px-3 py-1 rounded-full font-medium">INR • Oct 2024</span>
+              </div>
+
+              <!-- Main Amount -->
+              <div class="mt-4 mb-6">
+                <div class="text-3xl sm:text-4xl font-extrabold tracking-tight">₹ 86,300<span class="text-xl font-normal text-blue-200">.00</span></div>
+                <div class="text-xs text-blue-100 mt-1 flex items-center gap-1.5">
+                  <span class="inline-flex items-center text-[#3AF9EF] font-bold"><i data-lucide="trending-up" class="w-3.5 h-3.5 mr-0.5"></i> +8.4%</span>
+                  <span>vs last month (₹ 79,600)</span>
+                </div>
+              </div>
+
+              <!-- Income vs Expense Sub-pills -->
+              <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/15">
+                <div class="glass-pill p-3 rounded-2xl">
+                  <div class="flex items-center gap-1.5 text-xs text-blue-100">
+                    <div class="w-5 h-5 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center">
+                      <i data-lucide="arrow-down-left" class="w-3 h-3"></i>
+                    </div>
+                    Income
+                  </div>
+                  <div class="text-sm sm:text-base font-bold text-white mt-1">₹ 1,12,000</div>
+                </div>
+
+                <div class="glass-pill p-3 rounded-2xl">
+                  <div class="flex items-center gap-1.5 text-xs text-blue-100">
+                    <div class="w-5 h-5 rounded-full bg-red-400/20 text-red-300 flex items-center justify-center">
+                      <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                    </div>
+                    Expenses
+                  </div>
+                  <div class="text-sm sm:text-base font-bold text-white mt-1">₹ 25,700</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Budget Progress & Mini Chart Representation -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Budget Progress &amp; Chart Styles</span>
+            <span class="text-[11px] text-slate-400">Monthly Targets</span>
+          </div>
+
+          <div class="p-6 rounded-[32px] bg-slate-50 border border-slate-100 space-y-5">
+            <!-- Progress Bar 1 -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <span class="font-semibold text-slate-700 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#1937FE]"></span> Monthly Living Budget
+                </span>
+                <span class="font-bold text-slate-900">₹ 42,000 / ₹ 60,000 <span class="text-slate-400 font-normal">(70%)</span></span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                <div class="h-full rounded-full gradient-primary" style="width: 70%"></div>
+              </div>
+            </div>
+
+            <!-- Progress Bar 2 (Warning / High Expense) -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <span class="font-semibold text-slate-700 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Dining &amp; Outing Budget
+                </span>
+                <span class="font-bold text-red-600">₹ 14,800 / ₹ 15,000 <span class="font-normal">(98%)</span></span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                <div class="h-full rounded-full gradient-purple" style="width: 98%"></div>
+              </div>
+            </div>
+
+            <!-- Mini Sparkline / Bar Chart Mock -->
+            <div class="pt-3 border-t border-slate-200">
+              <div class="flex justify-between items-center text-xs mb-3">
+                <span class="font-semibold text-slate-700">Daily Spending Trend (Last 7 Days)</span>
+                <span class="text-xs font-bold text-[#2D99FF]">Avg: ₹ 2,150/day</span>
+              </div>
+              <div class="flex items-end justify-between h-20 gap-2 px-2 pt-2">
+                <div class="flex-1 flex flex-col items-center gap-1">
+                  <div class="w-full bg-blue-100 hover:bg-blue-300 rounded-t-lg transition" style="height: 35%;"></div>
+                  <span class="text-[10px] text-slate-400">Mon</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-1">
+                  <div class="w-full bg-blue-100 hover:bg-blue-300 rounded-t-lg transition" style="height: 60%;"></div>
+                  <span class="text-[10px] text-slate-400">Tue</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-1">
+                  <div class="w-full bg-blue-100 hover:bg-blue-300 rounded-t-lg transition" style="height: 45%;"></div>
+                  <span class="text-[10px] text-slate-400">Wed</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-1">
+                  <div class="w-full bg-blue-100 hover:bg-blue-300 rounded-t-lg transition" style="height: 80%;"></div>
+                  <span class="text-[10px] text-slate-400">Thu</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-1">
+                  <div class="w-full gradient-primary rounded-t-lg shadow-sm" style="height: 100%;"></div>
+                  <span class="text-[10px] font-bold text-[#1937FE]">Fri</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-1">
+                  <div class="w-full bg-blue-100 hover:bg-blue-300 rounded-t-lg transition" style="height: 55%;"></div>
+                  <span class="text-[10px] text-slate-400">Sat</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-1">
+                  <div class="w-full bg-blue-100 hover:bg-blue-300 rounded-t-lg transition" style="height: 40%;"></div>
+                  <span class="text-[10px] text-slate-400">Sun</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction List Items -->
+      <div class="mt-8 pt-6 border-t border-slate-100">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Transaction List Item Patterns</h4>
+        <div class="space-y-3">
+          <!-- Item 1 -->
+          <div class="flex items-center justify-between p-3.5 rounded-card bg-slate-50 hover:bg-blue-50/50 border border-slate-100 transition cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                <i data-lucide="coffee" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-slate-900">Blue Tokai Coffee Roasters</div>
+                <div class="text-xs text-slate-500 font-normal">Food &amp; Dining • Today, 9:45 AM</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-bold text-red-600">-₹ 340</div>
+              <div class="text-[11px] text-slate-400">UPI Payment</div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="flex items-center justify-between p-3.5 rounded-card bg-slate-50 hover:bg-blue-50/50 border border-slate-100 transition cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                <i data-lucide="wallet" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-slate-900">Monthly Salary Deposit</div>
+                <div class="text-xs text-slate-500 font-normal">Income • 1 Oct, 10:00 AM</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-bold text-emerald-600">+₹ 95,000</div>
+              <div class="text-[11px] text-emerald-700 font-medium bg-emerald-50 px-2 py-0.5 rounded-full">Credited</div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="flex items-center justify-between p-3.5 rounded-card bg-slate-50 hover:bg-blue-50/50 border border-slate-100 transition cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+                <i data-lucide="tv" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-slate-900">Netflix &amp; Spotify Family Plan</div>
+                <div class="text-xs text-slate-500 font-normal">Entertainment • 28 Sep, 8:00 PM</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-bold text-red-600">-₹ 999</div>
+              <div class="text-[11px] text-slate-400">Auto-Debit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BOTTOM SHEET & EMPTY STATE -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Bottom Sheet Spec (Mobile & Tablet) -->
+      <div class="bg-white rounded-[32px] p-6 shadow-subtle-light border border-slate-100 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#1937FE] bg-blue-50 px-3 py-1 rounded-full">05. Sheets &amp; Modals</span>
+          <h3 class="text-lg font-bold mt-2 text-slate-900">Material 3 Bottom Sheet</h3>
+          <p class="text-xs text-slate-500 mt-1 mb-4">Rounded top corners (32px radius), drag handle pill, backdrop blur.</p>
+
+          <!-- Mock Bottom Sheet Frame -->
+          <div class="bg-slate-100 p-4 rounded-3xl border border-slate-200">
+            <div class="bg-white rounded-t-[32px] rounded-b-2xl p-5 shadow-lg">
+              <!-- Drag Handle -->
+              <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto mb-4"></div>
+              
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="text-sm font-bold text-slate-900">Quick Add Transaction</h4>
+                <button class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+              </div>
+
+              <div class="flex gap-2 mb-3">
+                <button class="flex-1 py-2 text-xs font-bold rounded-xl gradient-primary text-white">Expense</button>
+                <button class="flex-1 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700">Income</button>
+              </div>
+
+              <div class="text-center py-2">
+                <span class="text-xs text-slate-400">Enter Amount</span>
+                <div class="text-2xl font-bold text-slate-900">₹ 1,500</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State Spec -->
+      <div class="bg-white rounded-[32px] p-6 shadow-subtle-light border border-slate-100 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#8E2DE2] bg-purple-50 px-3 py-1 rounded-full">06. Feedback States</span>
+          <h3 class="text-lg font-bold mt-2 text-slate-900">Empty State Component</h3>
+          <p class="text-xs text-slate-500 mt-1 mb-4">Friendly visual cues with clear call-to-action for zero-data views.</p>
+
+          <div class="bg-slate-50 border border-dashed border-slate-200 rounded-3xl p-6 text-center">
+            <div class="w-16 h-16 rounded-full gradient-primary/10 text-[#1937FE] mx-auto flex items-center justify-center mb-3">
+              <i data-lucide="receipt" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">No Transactions Yet</h4>
+            <p class="text-xs text-slate-500 max-w-xs mx-auto mt-1 mb-4 font-normal">
+              You haven't recorded any expenses for this category. Tap below to log your first one.
+            </p>
+            <button class="gradient-primary text-white font-semibold py-2 px-5 rounded-full text-xs shadow-sm hover:opacity-95 transition inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Log First Expense
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RESPONSIVE NAVIGATION PATTERNS (MOBILE, TABLET, DESKTOP) -->
+    <section class="bg-white rounded-[32px] p-6 sm:p-8 shadow-subtle-light border border-slate-100">
+      <div class="pb-6 mb-6 border-b border-slate-100">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#1937FE] bg-blue-50 px-3 py-1 rounded-full">07. Navigation Architecture</span>
+        <h2 class="text-xl sm:text-2xl font-bold mt-2 text-slate-900">Responsive Navigation Guidelines</h2>
+        <p class="text-xs sm:text-sm text-slate-500 font-normal">Form-factor specific navigation as required: Mobile (Bottom Bar + FAB), Tablet (Nav Rail), and Desktop (Sidebar + 2-Pane Detail Layout).</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Pattern 1: Mobile (390px) -->
+        <div class="bg-slate-50 rounded-card-sm p-5 border border-slate-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-[#1937FE]">Mobile (390px)</span>
+              <span class="text-[10px] bg-slate-200 px-2 py-0.5 rounded font-mono">Bottom Bar + FAB</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4 font-normal">
+              4 labeled tabs (Home, Transactions, Insights, Settings) with an elevated centered floating "Add" button with gradient.
+            </p>
+
+            <!-- Mock Bottom Nav Representation -->
+            <div class="bg-white rounded-3xl p-3 shadow-md border border-slate-100 relative mt-4">
+              <div class="flex items-center justify-between text-center px-2">
+                <div class="flex flex-col items-center text-[#1937FE]">
+                  <i data-lucide="home" class="w-4 h-4"></i>
+                  <span class="text-[9px] font-bold mt-1">Home</span>
+                </div>
+                <div class="flex flex-col items-center text-slate-400">
+                  <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                  <span class="text-[9px] mt-1">Trans.</span>
+                </div>
+                <!-- Elevated Floating Add -->
+                <div class="-mt-6">
+                  <div class="w-10 h-10 rounded-full gradient-primary text-white flex items-center justify-center shadow-brand-glow">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                  </div>
+                </div>
+                <div class="flex flex-col items-center text-slate-400">
+                  <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                  <span class="text-[9px] mt-1">Insights</span>
+                </div>
+                <div class="flex flex-col items-center text-slate-400">
+                  <i data-lucide="settings" class="w-4 h-4"></i>
+                  <span class="text-[9px] mt-1">Settings</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pattern 2: Tablet (820px) -->
+        <div class="bg-slate-50 rounded-card-sm p-5 border border-slate-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-[#4A00E0]">Tablet (820px)</span>
+              <span class="text-[10px] bg-slate-200 px-2 py-0.5 rounded font-mono">Navigation Rail</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4 font-normal">
+              Compact vertical left rail (80px) maximizing screen area for financial charts and side-by-side month comparisons.
+            </p>
+
+            <!-- Mock Nav Rail Representation -->
+            <div class="bg-white rounded-2xl p-2.5 shadow-md border border-slate-100 flex items-center gap-3">
+              <div class="w-12 bg-slate-50 rounded-xl py-3 flex flex-col items-center gap-3 border border-slate-200/60">
+                <div class="w-8 h-8 rounded-full gradient-primary text-white flex items-center justify-center text-xs font-bold">₹</div>
+                <div class="w-8 h-8 rounded-xl bg-blue-50 text-[#1937FE] flex items-center justify-center"><i data-lucide="home" class="w-4 h-4"></i></div>
+                <div class="w-8 h-8 rounded-xl text-slate-400 flex items-center justify-center"><i data-lucide="arrow-left-right" class="w-4 h-4"></i></div>
+                <div class="w-8 h-8 rounded-xl text-slate-400 flex items-center justify-center"><i data-lucide="pie-chart" class="w-4 h-4"></i></div>
+              </div>
+              <div class="flex-1 bg-slate-50 rounded-xl p-3 border border-slate-100 text-[11px] text-slate-500">
+                Tablet content canvas with two-column dashboard widgets.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pattern 3: Desktop (1440px) -->
+        <div class="bg-slate-50 rounded-card-sm p-5 border border-slate-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-slate-900">Desktop (1440px)</span>
+              <span class="text-[10px] bg-slate-200 px-2 py-0.5 rounded font-mono">Expanded + 2-Pane</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4 font-normal">
+              Expanded sidebar with labeled navigation items, with master list on left and persistent detail inspection pane on right.
+            </p>
+
+            <!-- Mock Desktop 2-Pane -->
+            <div class="bg-white rounded-2xl p-2.5 shadow-md border border-slate-100 flex gap-2 h-24">
+              <div class="w-16 bg-slate-50 rounded-lg p-1.5 flex flex-col gap-1 border border-slate-200/60">
+                <div class="h-2 w-full bg-[#1937FE] rounded"></div>
+                <div class="h-1.5 w-3/4 bg-slate-200 rounded"></div>
+                <div class="h-1.5 w-4/5 bg-slate-200 rounded"></div>
+              </div>
+              <div class="flex-1 bg-slate-50 rounded-lg p-2 border border-slate-100 flex flex-col justify-between">
+                <span class="text-[9px] font-bold text-slate-700">List Pane</span>
+                <div class="space-y-1">
+                  <div class="h-1.5 bg-slate-200 rounded"></div>
+                  <div class="h-1.5 bg-blue-100 rounded"></div>
+                </div>
+              </div>
+              <div class="w-20 bg-blue-50/50 rounded-lg p-2 border border-blue-100 flex flex-col justify-between">
+                <span class="text-[9px] font-bold text-[#1937FE]">Detail Pane</span>
+                <div class="h-4 bg-white rounded shadow-xs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-error": "#ffffff", "surface-container-high": "#e2e7ff", "outline": "#757689", "on-tertiary-fixed": "#00201e", "on-tertiary-container": "#11e9e0", "error-container": "#ffdad6", "surface-tint": "#2540ff", "on-secondary-fixed": "#2c0050", "secondary-container": "#9e42f2", "surface-container": "#eaedff", "on-primary-fixed": "#000a63", "on-primary-container": "#c9ceff", "inverse-primary": "#bcc2ff", "primary-fixed-dim": "#bcc2ff", "on-error-container": "#93000a", "outline-variant": "#c5c5da", "surface-variant": "#dae2fd", "tertiary": "#004b48", "on-surface-variant": "#444557", "on-secondary": "#ffffff", "secondary-fixed": "#f0dbff", "surface-bright": "#faf8ff", "on-secondary-fixed-variant": "#6900b3", "inverse-surface": "#283044", "tertiary-fixed": "#3dfbf1", "tertiary-fixed-dim": "#00ddd4", "primary-fixed": "#dfe0ff", "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#00504c", "surface-container-low": "#f2f3ff", "primary": "#0021cd", "secondary": "#841cd8", "on-background": "#131b2e", "on-primary-fixed-variant": "#0023d9", "surface-container-lowest": "#ffffff", "primary-container": "#1937fe", "on-secondary-container": "#fffbff", "on-surface": "#131b2e", "surface": "#faf8ff", "on-tertiary": "#ffffff", "background": "#faf8ff", "surface-dim": "d2d9f4", "inverse-on-surface": "#eef0ff", "error": "#ba1a1a", "surface-container-highest": "#dae2fd", "tertiary-container": "#006560", "secondary-fixed-dim": "#ddb7ff" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-xl": "2rem", "space-xs": "0.25rem", "margin-tablet": "2rem", "margin-desktop": "3rem", "space-lg": "1.5rem", "gutter": "1rem", "margin": "1rem", "space-sm": "0.5rem", "gutter-tablet": "1.5rem", "space-2xl": "2.5rem", "space-3xl": "3.5rem", "space-md": "1rem", "gutter-desktop": "2rem" }, "fontFamily": { "label-md": ["Montserrat"], "body-lg": ["Montserrat"], "display-lg-mobile": ["Montserrat"], "headline-lg": ["Montserrat"], "label-sm": ["Montserrat"], "currency-display": ["Montserrat"], "currency-card": ["Montserrat"], "body-sm": ["Montserrat"], "body-md": ["Montserrat"], "label-lg": ["Montserrat"], "headline-lg-mobile": ["Montserrat"], "display-lg": ["Montserrat"], "headline-sm": ["Montserrat"], "headline-md": ["Montserrat"] }, "fontSize": { "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-lg": ["1rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" }], "display-lg-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.03em", "fontWeight": "500" }], "currency-display": ["2.5rem", { "lineHeight": "3rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "currency-card": ["1.25rem", { "lineHeight": "1.5rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-sm": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "400" }], "body-md": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "500" }], "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-lg": ["3.5rem", { "lineHeight": "4.25rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["1.125rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "600" }], "headline-md": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "0em", "fontWeight": "600" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;}</style></head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Expense Tracker Money Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD4weOyu1h5zG6zD9F1L60t2SDborkULvpoTQHqqXwQQXsM3TvoKrtjd8xWxaBmUDA3V_unbWc7excVXq_fMKFq30sFVt822zagT6g9MFQ1yNC4btvKPmDuYVq_byRxSwyq6YxeERLfMZ7sFv_fQwYjKk-j1NuQhFGSIs7NijMG7keThxvW_KUFMCniTXhlV3AkHeb3DWi_i9QBr2KXD6TaYcBzYz2H9BZUagoFvnQ"/><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate max-w-[180px]">Settings</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full bg-surface pt-16 pb-28"><div class="flex flex-col w-full pb-10">
+<!-- Ambient Top Hero Deck: Profile & Quick Status -->
+<section class="relative w-full overflow-hidden rounded-b-[40px] bg-gradient-to-br from-[#4960f9] via-primary-container to-primary px-space-md pt-5 pb-8 shadow-[0_16px_36px_-10px_rgba(25,55,254,0.38)]">
+<!-- Atmospheric Luminous Nodes -->
+<div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#3af9ef]/30 blur-[48px] pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-44 h-44 rounded-full bg-[#c72ff8]/30 blur-[54px] pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-space-md">
+<!-- Profile Badge Unit -->
+<div class="flex items-center gap-space-md">
+<div class="relative">
+<div class="w-16 h-16 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-[#3af9ef] via-white to-secondary-container shadow-lg">
+<img class="w-full h-full object-cover rounded-full" data-alt="Close up warm professional portrait of Emma Vance with friendly smile, ambient studio lighting with soft teal and cobalt backdrop reflection, high-res avatar style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAFNWhlYBzzbDeUrMrh-Kpg4OsqfPpEvLNxPdJKruGb26WIpFtv2ydABTC0yNg5kCSRXIcriGqO3fBBRyz2OTik7LlaUrTdO08KGuh4ywT_V-zsoAife9wZ86cRkFiuCFttFTKeLCH4JhhmJkNu_sCUPgbq3q6S4oeCyyaaILwxwR7V_45T2Qu8PMl-wKBxIUC9Cj39rODdMpp7BRbKkOumv2APEke_MUfrlAsHQ"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full p-1 shadow-md flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px] font-bold">verified</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-primary truncate">Emma Vance</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-on-primary font-label-sm text-label-sm font-semibold tracking-wider uppercase">Pro</span>
+</div>
+<p class="font-body-sm text-body-sm text-primary-fixed truncate">emma.vance@finflow.io</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-2 h-2 rounded-full bg-[#11e9e0] animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-primary/90">Sync Active • FinFlow Cloud</span>
+</div>
+</div>
+<button aria-label="Edit Profile" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 transition-all backdrop-blur-md flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+<!-- Quick Metrics Strip -->
+<div class="grid grid-cols-3 gap-2 pt-2">
+<div class="rounded-2xl bg-white/10 backdrop-blur-md px-3 py-2.5 flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider">Plan</span>
+<span class="font-headline-sm text-headline-sm text-on-primary font-bold">Annual</span>
+</div>
+<div class="rounded-2xl bg-white/10 backdrop-blur-md px-3 py-2.5 flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider">Vault</span>
+<span class="font-headline-sm text-headline-sm text-on-primary font-bold">Encrypted</span>
+</div>
+<div class="rounded-2xl bg-white/10 backdrop-blur-md px-3 py-2.5 flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider">Backup</span>
+<span class="font-headline-sm text-headline-sm text-on-primary font-bold">Today</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Body Content Container -->
+<div class="px-space-md flex flex-col gap-space-lg -mt-3">
+<!-- Section 1: Appearance & Theme -->
+<div class="rounded-[30px] bg-surface-container-lowest p-5 shadow-[0_4px_24px_-2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">palette</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Appearance &amp; Theme</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Customize your workspace visual tone</p>
+</div>
+</div>
+</div>
+<!-- Segment Selector -->
+<div class="grid grid-cols-3 gap-2 bg-surface-container-low p-1.5 rounded-[22px]" id="theme-selector-group">
+<button class="theme-chip flex flex-col items-center justify-center gap-1 py-2.5 rounded-[18px] bg-surface-container-lowest text-primary shadow-sm transition-all" onclick="setAppTheme(this, 'system')" type="button">
+<span class="material-symbols-outlined text-[20px]">devices</span>
+<span class="font-label-sm text-label-sm font-semibold">Auto</span>
+</button>
+<button class="theme-chip flex flex-col items-center justify-center gap-1 py-2.5 rounded-[18px] text-on-surface-variant hover:text-on-surface transition-all" onclick="setAppTheme(this, 'light')" type="button">
+<span class="material-symbols-outlined text-[20px]">light_mode</span>
+<span class="font-label-sm text-label-sm font-semibold">Light</span>
+</button>
+<button class="theme-chip flex flex-col items-center justify-center gap-1 py-2.5 rounded-[18px] text-on-surface-variant hover:text-on-surface transition-all" onclick="setAppTheme(this, 'dark')" type="button">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+<span class="font-label-sm text-label-sm font-semibold">Dark</span>
+</button>
+</div>
+<!-- Accent Highlights Row -->
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-md text-body-md text-on-surface">Accent Color</span>
+<div class="flex items-center gap-2">
+<button aria-label="Cobalt Blue Accent" class="w-7 h-7 rounded-full bg-primary-container ring-2 ring-primary ring-offset-2 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+<button aria-label="Purple Accent" class="w-7 h-7 rounded-full bg-secondary-container hover:scale-105 transition-transform"></button>
+<button aria-label="Teal Accent" class="w-7 h-7 rounded-full bg-tertiary-container hover:scale-105 transition-transform"></button>
+<button aria-label="Rose Accent" class="w-7 h-7 rounded-full bg-[#e11d48] hover:scale-105 transition-transform"></button>
+</div>
+</div>
+</div>
+<!-- Section 2: Preferences & Currency -->
+<div class="rounded-[30px] bg-surface-container-lowest p-5 shadow-[0_4px_24px_-2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Preferences &amp; Currency</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Regional formatting &amp; calendar rules</p>
+</div>
+</div>
+<!-- Currency Switcher Pill -->
+<div class="flex items-center justify-between p-3.5 rounded-[22px] bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center font-currency-card text-currency-card text-primary font-bold shadow-xs">
+            ₹
+          </div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Indian Rupee</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Default Ledger Currency (INR)</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-primary">
+<span class="font-label-md text-label-md font-semibold">₹ INR</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Number Format Selector -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">Number Display Format</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Lakhs / Standard</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2.5 px-3 rounded-2xl bg-surface-container-high text-primary font-body-sm text-body-sm font-semibold flex items-center justify-between" type="button">
+<span>₹ 86,300.00</span>
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</button>
+<button class="py-2.5 px-3 rounded-2xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-body-sm text-body-sm flex items-center justify-between" type="button">
+<span>₹ 86,300</span>
+<span class="w-4 h-4 rounded-full bg-surface-container"></span>
+</button>
+</div>
+</div>
+<!-- First Day of the Week -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">First Day of Week</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Determines weekly summary boundaries</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-primary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Monday</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">unfold_more</span>
+</div>
+</div>
+</div>
+<!-- Section 3: Categories Management -->
+<div class="rounded-[30px] bg-surface-container-lowest p-5 shadow-[0_4px_24px_-2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">category</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Categories</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">14 Active classifications configured</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">14 total</span>
+</div>
+<!-- Visual Chips Preview -->
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">restaurant</span>
+<span>Food &amp; Dining</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#e0f2fe] text-[#0369a1] font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">local_grocery_store</span>
+<span>Groceries</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+<span>Shopping</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">flight_takeoff</span>
+<span>Travel</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">movie</span>
+<span>Entertainment</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#fef08a] text-[#854d0e] font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Utilities</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-12 rounded-full bg-surface-container-low hover:bg-surface-container text-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Manage &amp; Add Categories</span>
+</button>
+</div>
+<!-- Section 4: Security & Privacy -->
+<div class="rounded-[30px] bg-surface-container-lowest p-5 shadow-[0_4px_24px_-2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">security</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Security &amp; Privacy</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Biometric protection and screen cloaking</p>
+</div>
+</div>
+<!-- Biometric Toggle -->
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col pr-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">fingerprint</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Biometric Unlock</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Require Face ID / Fingerprint to open</span>
+</div>
+<!-- Active Green Glow Switch -->
+<button aria-label="Toggle Biometric Lock" class="w-13 h-7 bg-[#10b981] rounded-full p-0.5 shadow-[0_0_12px_rgba(16,185,129,0.45)] transition-all flex items-center justify-end" type="button">
+<div class="w-6 h-6 rounded-full bg-white shadow-md"></div>
+</button>
+</div>
+<!-- Auto-Lock Timeout -->
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Auto-lock Timeout</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lock after app inactivity</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-primary font-label-md text-label-md font-semibold">
+<span>Immediately on exit</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- Hide Balances Toggle -->
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col pr-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">visibility_off</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Hide Balances on Launch</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Conceal figures until tapped for public privacy</span>
+</div>
+<button aria-label="Toggle Hide Balances" class="w-13 h-7 bg-surface-container-highest rounded-full p-0.5 transition-all flex items-center justify-start" type="button">
+<div class="w-6 h-6 rounded-full bg-white shadow-sm"></div>
+</button>
+</div>
+</div>
+<!-- Section 5: Data Management (Export & Import) -->
+<div class="rounded-[30px] bg-surface-container-lowest p-5 shadow-[0_4px_24px_-2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">cloud_sync</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Data Management</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Encrypted exports, backups &amp; imports</p>
+</div>
+</div>
+<!-- Backup Status Pill -->
+<div class="flex items-center gap-3 p-3 rounded-2xl bg-surface-container-low">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Latest Encrypted Backup</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Today at 09:30 AM • 1.4 MB (.json)</span>
+</div>
+</div>
+<!-- Export Actions Grid -->
+<div class="grid grid-cols-2 gap-2.5">
+<button class="h-14 rounded-2xl bg-surface-container-high hover:bg-surface-variant text-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+<span>Export CSV</span>
+</button>
+<button class="h-14 rounded-2xl bg-surface-container-high hover:bg-surface-variant text-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">data_object</span>
+<span>Full JSON Backup</span>
+</button>
+</div>
+<!-- Import Actions Grid -->
+<div class="grid grid-cols-2 gap-2.5">
+<button class="h-12 rounded-2xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md font-medium flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">upload_file</span>
+<span>Restore Backup</span>
+</button>
+<button class="h-12 rounded-2xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md font-medium flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">receipt_long</span>
+<span>Import Bank CSV</span>
+</button>
+</div>
+</div>
+<!-- Section 6: AI & Spending Intelligence -->
+<div class="rounded-[30px] bg-surface-container-lowest p-5 shadow-[0_4px_24px_-2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-2xl bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">psychology</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">FinFlow AI Intelligence</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Predictive budgets &amp; smart category tagging</p>
+</div>
+</div>
+<!-- Active Toggle -->
+<button aria-label="Toggle AI Features" class="w-13 h-7 bg-primary rounded-full p-0.5 shadow-[0_0_12px_rgba(25,55,254,0.35)] transition-all flex items-center justify-end" type="button">
+<div class="w-6 h-6 rounded-full bg-white shadow-md"></div>
+</button>
+</div>
+<!-- Custom API Key Form Item -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Custom Intelligence API Key</label>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Connected &amp; Valid
+          </span>
+</div>
+<div class="relative flex items-center">
+<input class="w-full h-14 pl-4 pr-12 rounded-2xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none" id="api-key-input" readonly="" type="password" value="sk-finflow-••••••••••••39ab"/>
+<button aria-label="Toggle API Key Mask" class="absolute right-3.5 text-on-surface-variant hover:text-primary transition-colors p-1" onclick="toggleKeyVisibility()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Privacy & Data Disclosure Expandable Card -->
+<div class="rounded-2xl bg-surface-container-low p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-primary font-headline-sm text-headline-sm font-semibold">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+<span>What data is shared with AI?</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-primary">check_circle</span>
+</div>
+<div class="flex flex-col gap-2.5 pt-1">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary mt-0.5 font-bold">check</span>
+<p class="font-body-sm text-body-sm text-on-surface">Only anonymized spending aggregates and category totals are processed.</p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary mt-0.5 font-bold">check</span>
+<p class="font-body-sm text-body-sm text-on-surface">Transaction notes, memo details, and account numbers are <strong class="text-error font-semibold">NEVER</strong> sent to AI models.</p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary mt-0.5 font-bold">check</span>
+<p class="font-body-sm text-body-sm text-on-surface">Encrypted client-side with AES-256 before inference queries.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 7: App Version & Danger Zone -->
+<div class="rounded-[30px] bg-surface-container-lowest p-5 shadow-[0_4px_24px_-2px_rgba(15,23,42,0.06)] flex flex-col gap-4">
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Application Cache</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cached ledger indexes &amp; charts</span>
+</div>
+<button class="px-4 py-2 rounded-full bg-surface-container-high hover:bg-surface-variant text-primary font-label-md text-label-md font-semibold transition-all">
+          Clear (42 MB)
+        </button>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-error">Reset All Ledger Data</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Irreversible erasure of local entries</span>
+</div>
+<button class="px-4 py-2 rounded-full bg-error-container text-on-error-container hover:opacity-90 font-label-md text-label-md font-semibold transition-all">
+          Reset Data
+        </button>
+</div>
+</div>
+<!-- App Version Footer Footnote -->
+<div class="flex flex-col items-center justify-center gap-1 py-4 text-center">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span class="font-label-md text-label-md font-semibold">Expense Tracker v2.4.0 (Build 892)</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Designed with Material Design 3 • End-to-End Encrypted</p>
+</div>
+</div>
+</div>
+<script>
+  function setAppTheme(btn, mode) {
+    const group = document.getElementById('theme-selector-group');
+    if (!group) return;
+    const chips = group.querySelectorAll('.theme-chip');
+    chips.forEach(chip => {
+      chip.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      chip.classList.add('text-on-surface-variant');
+    });
+    btn.classList.remove('text-on-surface-variant');
+    btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+  }
+
+  function toggleKeyVisibility() {
+    const input = document.getElementById('api-key-input');
+    const icon = document.getElementById('eye-icon');
+    if (!input || !icon) return;
+
+    if (input.type === 'password') {
+      input.type = 'text';
+      input.value = 'sk-finflow-90184b2c89f139ab';
+      icon.textContent = 'visibility_off';
+    } else {
+      input.type = 'password';
+      input.value = 'sk-finflow-••••••••••••39ab';
+      icon.textContent = 'visibility';
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(15,23,42,0.06)]" data-active-classes="text-primary font-semibold"><div class="relative flex items-center justify-between h-[76px] px-space-md max-w-lg mx-auto"><div class="flex items-center justify-around flex-1"><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all gap-0.5" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="font-label-sm text-label-sm">Home</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all gap-0.5" data-path="transactions" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="font-label-sm text-label-sm">Transactions</span></a></div><div class="relative flex items-center justify-center w-16 -mt-8"><a aria-label="Add Expense or Income" class="w-[60px] h-[60px] rounded-full bg-gradient-to-br from-[#4960f9] to-primary flex items-center justify-center text-on-primary shadow-[0_10px_24px_rgba(25,55,254,0.4)] active:scale-95 transition-transform" data-path="add-transaction" href="#"><span class="material-symbols-outlined text-[30px] font-semibold">add</span></a></div><div class="flex items-center justify-around flex-1"><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all gap-0.5" data-path="insights" href="#"><span class="material-symbols-outlined text-[24px]">bar_chart</span><span class="font-label-sm text-label-sm">Insights</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-14 h-14 transition-all gap-0.5 text-primary font-semibold" data-path="settings" href="#"><span class="material-symbols-outlined text-[24px]">settings</span><span class="font-label-sm text-label-sm">Settings</span></a></div></div></nav></body></html>

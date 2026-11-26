@@ -1,7 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.expense_tracker">
+<application
         android:label="Money"
-        android:name="${applicationName}"
+        android:name="${Money}"
         android:icon="@mipmap/money_logo">
         <activity
             android:name=".MainActivity"
