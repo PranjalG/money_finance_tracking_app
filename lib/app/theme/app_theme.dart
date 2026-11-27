@@ -147,17 +147,21 @@ abstract final class AppTheme {
         shape: stadium,
         side: BorderSide.none,
         backgroundColor: colors.surfaceContainer,
-        selectedColor: colors.primary,
+        selectedColor: colors.primaryContainer,
+        checkmarkColor: colors.onPrimaryContainer,
         labelStyle: textTheme.labelLarge,
-        secondaryLabelStyle:
-            textTheme.labelLarge?.copyWith(color: colors.onPrimary),
+        secondaryLabelStyle: textTheme.labelLarge?.copyWith(
+          color: colors.onPrimaryContainer,
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       ),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
         fillColor: colors.surfaceContainer,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 24,
+          vertical: 18,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.control),
           borderSide: isDark
@@ -183,17 +187,21 @@ abstract final class AppTheme {
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor:
-            isDark ? colors.surfaceContainer : colors.surfaceContainerLowest,
-        modalBackgroundColor:
-            isDark ? colors.surfaceContainer : colors.surfaceContainerLowest,
+        backgroundColor: isDark
+            ? colors.surfaceContainer
+            : colors.surfaceContainerLowest,
+        modalBackgroundColor: isDark
+            ? colors.surfaceContainer
+            : colors.surfaceContainerLowest,
         showDragHandle: true,
-        dragHandleColor:
-            isDark ? const Color(0xFF475569) : const Color(0xFFCBD5E1),
+        dragHandleColor: isDark
+            ? const Color(0xFF475569)
+            : const Color(0xFFCBD5E1),
         dragHandleSize: const Size(44, 5),
         shape: const RoundedRectangleBorder(
-          borderRadius:
-              BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppRadius.sheet),
+          ),
         ),
       ),
       navigationRailTheme: NavigationRailThemeData(
@@ -201,10 +209,12 @@ abstract final class AppTheme {
         indicatorColor: colors.primaryContainer,
         selectedIconTheme: IconThemeData(color: colors.onPrimaryContainer),
         unselectedIconTheme: IconThemeData(color: colors.onSurfaceVariant),
-        selectedLabelTextStyle:
-            textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
-        unselectedLabelTextStyle: textTheme.labelMedium
-            ?.copyWith(color: colors.onSurfaceVariant),
+        selectedLabelTextStyle: textTheme.labelMedium?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+        unselectedLabelTextStyle: textTheme.labelMedium?.copyWith(
+          color: colors.onSurfaceVariant,
+        ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

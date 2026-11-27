@@ -1,5 +1,5 @@
 import 'package:expense_tracker/core/widgets/empty_state.dart';
-import 'package:expense_tracker/features/transactions/presentation/add_transaction_sheet.dart';
+import 'package:expense_tracker/features/transactions/presentation/transaction_form.dart';
 import 'package:material_ui/material_ui.dart';
 
 class InsightsScreen extends StatelessWidget {
@@ -17,7 +17,7 @@ class InsightsScreen extends StatelessWidget {
           message:
               'Add a few transactions and your spending patterns will show up here.',
           actionLabel: 'Add transaction',
-          onAction: () => showAddTransactionSheet(context),
+          onAction: () => showTransactionForm(context),
         ),
       ),
     );

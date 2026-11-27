@@ -3,7 +3,7 @@ import 'package:expense_tracker/app/shell/app_bottom_bar.dart';
 import 'package:expense_tracker/app/shell/app_destinations.dart';
 import 'package:expense_tracker/core/layout/window_size.dart';
 import 'package:expense_tracker/core/widgets/gradient_button.dart';
-import 'package:expense_tracker/features/transactions/presentation/add_transaction_sheet.dart';
+import 'package:expense_tracker/features/transactions/presentation/transaction_form.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -24,7 +24,7 @@ class AppShell extends StatelessWidget {
     );
   }
 
-  void _onAdd(BuildContext context) => showAddTransactionSheet(context);
+  void _onAdd(BuildContext context) => showTransactionForm(context);
 
   @override
   Widget build(BuildContext context) {

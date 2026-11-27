@@ -1,5 +1,7 @@
+import 'package:expense_tracker/app/routes.dart';
 import 'package:expense_tracker/app/theme/app_tokens.dart';
 import 'package:expense_tracker/core/widgets/section_card.dart';
+import 'package:go_router/go_router.dart';
 import 'package:expense_tracker/features/settings/application/theme_mode_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,6 +51,17 @@ class SettingsScreen extends ConsumerWidget {
               onSelectionChanged: (selection) => ref
                   .read(themeModeProvider.notifier)
                   .setThemeMode(selection.first),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          SectionCard(
+            icon: Icons.category_outlined,
+            title: 'Categories',
+            subtitle: 'Add, rename or archive categories',
+            child: OutlinedButton.icon(
+              onPressed: () => context.push(AppRoutes.categories),
+              icon: const Icon(Icons.tune_rounded),
+              label: const Text('Manage categories'),
             ),
           ),
         ],
